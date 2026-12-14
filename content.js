@@ -1,8 +1,8 @@
 // Alle Spieltexte. Wer spielen will, sollte hier nicht lesen (Spoiler!).
 export const items = {
-  kuchen: '🍰 ein Stück Kuchen',
-  kern: '🎃 ein Kürbiskern',
-  feder: '🪶 eine Gänsefeder',
+  kuchen: 'ein Stück Kuchen',
+  kern: 'ein Kürbiskern',
+  feder: 'eine Gänsefeder',
 };
 
 export const things = ['meinen Kochlöffel', 'meine Schürze', 'meinen Salzstreuer'];
@@ -26,7 +26,7 @@ export const wins = [
 
 export const tales = {
   wald: {
-    arrive: '🌲 Irgendwo im falschen Wald. Hier wohnen ein Wolf, eine Oma und sehr viel Gebüsch.',
+    arrive: 'Irgendwo im falschen Wald. Hier wohnen ein Wolf, eine Oma und sehr viel Gebüsch.',
     endings: [
       [
         'Zu spät. Der Wolf hat mich adoptiert. Ich trage jetzt auch ein Nachthemd.',
@@ -39,7 +39,7 @@ export const tales = {
     ],
   },
   ball: {
-    arrive: '👠 Irgendwo im falschen Ballsaal. Es gibt eine Stiefmutter, einen Prinzen und viel zu viele Schuhe.',
+    arrive: 'Irgendwo im falschen Ballsaal. Es gibt eine Stiefmutter, einen Prinzen und viel zu viele Schuhe.',
     endings: [
       [
         'Zu spät. Die Stiefmutter hat mich als dritte Stiefschwester eingetragen.',

@@ -73,7 +73,7 @@ export function choose(content, state, index, { seen = [], rng = Math.random } =
   state.spur = Math.min(GOAL, state.spur + gain);
 
   const notes = [];
-  if (gain) notes.push(`🐾 Spur +${gain}`);
+  if (gain) notes.push(`Spur +${gain}`);
   if (choice.need) {
     state.items = state.items.filter((i) => i !== choice.need);
     notes.push(`Eingesetzt: ${content.items[choice.need]}`);
@@ -82,7 +82,7 @@ export function choose(content, state, index, { seen = [], rng = Math.random } =
     state.items.push(choice.give);
     notes.push(`In der Tasche: ${content.items[choice.give]}`);
   }
-  if (cost > 1) notes.push(`📖 ${cost} Seiten auf einmal!`);
+  if (cost > 1) notes.push(`${cost} Seiten auf einmal!`);
   if (notes.length) state.log.push({ who: 'buch', text: notes.join(' · ') });
 
   if (state.spur >= GOAL) return finish(content, state, 'heim', pick(content.wins, rng), rng);
@@ -103,7 +103,7 @@ function finish(content, state, result, ending) {
   for (const text of ending) state.log.push({ who: 'pim', text: fill(content, state, text) });
   state.log.push({
     who: 'buch',
-    text: result === 'heim' ? '✨ Pim ist daheim. Ende gut.' : '📕 Das Buch klappt zu. Pim bleibt, wo Pim ist.',
+    text: result === 'heim' ? 'Pim ist daheim. Ende gut.' : 'Das Buch klappt zu. Pim bleibt, wo Pim ist.',
   });
   return state;
 }

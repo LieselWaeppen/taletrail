@@ -35,9 +35,13 @@ function render(from) {
     first ??= p;
   }
 
-  const bag = state.items.map((i) => content.items[i]).join(', ') || 'leer';
+  // Alles vor der letzten eigenen Antwort tritt zurück.
+  const lastReply = state.log.map((m) => m.who).lastIndexOf('du');
+  [...log.children].forEach((p, i) => p.classList.toggle('old', i < lastReply));
+
+  const bag = state.items.map((i) => content.items[i]).join(', ');
   $('status').textContent =
-    `📖 ${state.pages} Seiten · 🐾 Spur ${state.spur}/${GOAL} · 🎒 ${bag}`;
+    `Seiten ${state.pages} · Spur ${state.spur}/${GOAL}${bag ? ` · Tasche: ${bag}` : ''}`;
 
   const nav = $('choices');
   nav.replaceChildren();
@@ -55,7 +59,7 @@ function render(from) {
   write(SEEN, seen);
   // Zum Anfang des Neuen springen, damit nichts ungelesen vorbeirauscht.
   if (from === 0) log.scrollTop = log.scrollHeight;
-  else first?.scrollIntoView({ block: 'start' });
+  else if (first) log.scrollTop += first.getBoundingClientRect().top - log.getBoundingClientRect().top - 60;
 }
 
 function answer(index) {
