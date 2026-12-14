@@ -1,203 +1,353 @@
 // Alle Spieltexte. Wer spielen will, sollte hier nicht lesen (Spoiler!).
 export const items = {
-  kuchen: 'ein Stück Kuchen',
-  kern: 'ein Kürbiskern',
-  feder: 'eine Gänsefeder',
+  gutachten: 'ein Gefälligkeitsgutachten',
+  ticket: 'ein Deutschlandticket',
+  sonder: 'ein Sondervermögen (also Schulden)',
 };
 
 export const things = ['meinen Kochlöffel', 'meine Schürze', 'meinen Salzstreuer'];
 
 export const intro = [
-  'Hallo? Ist da wer? Ich bin Pim, Küchenjunge der Suppenkönigin.',
-  'Eben rühre ich noch in der Suppe, da niest jemand ins Märchenbuch, und zack, bin ich weg. Und {ding} bin ich auch los!',
-  'Ohne das Zeug erkennt mich meine eigene Geschichte nicht. Hilf mir, die Spur zu finden, bevor das Buch zuklappt.',
+  'Hallo. Hier Pim, Küchenjunge der Suppenkönigin. Ich wurde soeben ohne Anhörung aus meiner Geschichte entfernt.',
+  'Weg ist auch {ding}. Ohne das erkennt mich daheim niemand an. Zuständig ist offenbar keiner, also du.',
+];
+
+// Austauschbare Eilmeldungen: Hier lässt sich Tagesaktuelles nachlegen.
+export const tickers = [
+  '+++ Rentenstreit im Dornröschenschloss: Koalition will noch einmal hundert Jahre darüber schlafen. +++',
+  '+++ Regierung beklagt: Unsere Erfolge kommen beim Volk nicht an. Volk bittet um Angabe, wann sie losgeschickt wurden. +++',
+  '+++ Sondervermögen entdeckt: Zwerge graben neue Schulden aus und nennen es Schatz. +++',
+  '+++ Deutsche Bahn: Siebenmeilenstiefel heute in umgekehrter Schuhreihung. +++',
+  '+++ Amt für Märchenwesen digitalisiert: Anträge können jetzt persönlich gefaxt werden. +++',
+  '+++ Kanzler der Zwerge kündigt Doppelwumms an. Zwei Zwerge leicht verletzt. +++',
+  '+++ Brandmauer um das Königreich steht. Katzenklappe laut Sprecher rein handwerklich. +++',
+  '+++ Heizungshammer: Hexe muss Ofen bis Jahresende auf Wärmepumpe umrüsten. Hänsel begrüßt das. +++',
+  '+++ Pflegekasse leer. Großmütter gebeten, sich gegenseitig zu fressen. Wolf prüft Klage. +++',
+  '+++ Untersuchungsausschuss: Zeuge Rumpelstilzchen kann sich an seinen Namen nicht erinnern. +++',
+  '+++ Maskenaffäre: König bestellt bei Vetter sechs Milliarden Tarnkappen. Keine auffindbar. Das sei der Sinn. +++',
+  '+++ Studie: Sieben von sieben Zwergen halten sich für die schweigende Mehrheit. +++',
+  '+++ Flughafen der Elben eröffnet. Fachleute sprechen von Fälschung. +++',
+  '+++ Fachkräftemangel: Zauberlehrlinge dürfen jetzt auch ohne Meister alles fluten. +++',
 ];
 
 export const wins = [
   [
-    'Da! Zwischen zwei Seiten klemmt {ding}! Und dahinter riecht es nach Lauch.',
-    'Ich bin daheim. Die Suppe ist angebrannt, die Königin schimpft, es ist herrlich. Danke!',
+    'Da liegt {ding}, in einer Akte mit dem Vermerk „Kenntnis genommen“. Dahinter riecht es nach Lauch.',
+    'Ich bin daheim. Die Königin fragt, wo ich war. Ich sage, daran habe ich keine Erinnerung. Sie befördert mich.',
   ],
   [
-    'Die Spur endet an einem Eselsohr. Ich klappe es um und sehe {ding} auf meinem eigenen Küchentisch.',
-    'Daheim! Du bekommst lebenslang Suppe. Frag nicht, welche.',
+    'Die Spur endet hinter einer Brandmauer. Durch die Katzenklappe sehe ich meine Küche und {ding}.',
+    'Daheim. Die Suppe ist angebrannt. Ich habe bereits einen Schuldigen benannt. Es ist die Vorgängersuppe.',
   ],
 ];
 
 export const tales = {
   wald: {
-    arrive: 'Irgendwo im falschen Wald. Hier wohnen ein Wolf, eine Oma und sehr viel Gebüsch.',
+    arrive: 'Finsterwald. +++ Wolf weist Vorwürfe zurück: Er habe die Großmutter lediglich im Rahmen der Nachverdichtung bezogen. +++',
     endings: [
-      [
-        'Zu spät. Der Wolf hat mich adoptiert. Ich trage jetzt auch ein Nachthemd.',
-        'Dienstags koche ich für ihn und die Oma. Er ist auf Gemüse umgestiegen. Meistens.',
-      ],
-      [
-        'Das war die letzte Seite. Ich habe im Wald eine Imbissbude aufgemacht: „Pims Pilzpfanne“.',
-        'Der Jäger lässt anschreiben. Jeden. Einzelnen. Tag.',
-      ],
+      ['Das Buch ist zu. Ich bin jetzt Pressesprecher des Wolfs.', 'Mein erster Satz: „Die Großmutter hat unser Haus aus freien Stücken von innen besichtigt.“'],
+      ['Schluss. Ich sitze im Wald und mache einen Podcast über Männer, die allein im Wald sitzen.', 'Der Jäger ist jede Folge zu Gast. Unaufgefordert.'],
     ],
   },
-  ball: {
-    arrive: 'Irgendwo im falschen Ballsaal. Es gibt eine Stiefmutter, einen Prinzen und viel zu viele Schuhe.',
+  schloss: {
+    arrive: 'Königsschloss. Der Hof sucht für den Prinzen eine Frau mit innerer Schönheit in Schuhgröße 36.',
     endings: [
-      [
-        'Zu spät. Die Stiefmutter hat mich als dritte Stiefschwester eingetragen.',
-        'Ich heiße jetzt Pimberta. Mein Knicks ist inzwischen wirklich gut.',
-      ],
-      [
-        'Das Buch ist zu. Der Prinz hat mir den Schuh angezogen, und er hat gepasst.',
-        'Er ist sehr nett und sehr verwirrt. Die Hochzeitssuppe koche ich selbst.',
-      ],
+      ['Das Buch ist zu. Der Schuh hat mir gepasst, ich bin jetzt Prinzessin.', 'Erste Amtshandlung: Arbeitsgruppe Schuhwerk. Sie tagt noch.'],
+      ['Schluss. Ich wurde Hofberater. Niemand weiß wofür.', 'Mein Tagessatz ist höher als das Königreich.'],
+    ],
+  },
+  asgard: {
+    arrive: 'Asgard. Das Ende der Welt ist seit Längerem angekündigt, die Götter prüfen noch die Zuständigkeit.',
+    endings: [
+      ['Das Buch ist zu. Ragnarök wurde auf 2045 verschoben, technologieoffen.', 'Ich koche in Walhall. Die Gäste sind alle tot und trotzdem unzufrieden.'],
+      ['Schluss. Loki hat mir ein Ehrenamt vermittelt.', 'Ich bin jetzt Desinformationsbeauftragter. Also dafür, nicht dagegen.'],
+    ],
+  },
+  berg: {
+    arrive: 'Die lange Wanderung. Neun Gefährten, ein Ring, ein Berg und keinerlei Schienenersatzverkehr.',
+    endings: [
+      ['Das Buch ist zu. Wir laufen noch. Band drei, Anhang F.', 'Gegessen haben wir sieben Mal am Tag. Gelöst haben wir nichts.'],
+      ['Schluss. Ich habe den Ring behalten und eine Partei gegründet.', 'Programm: Er ist meins. Umfragewerte besorgniserregend gut.'],
     ],
   },
 };
 
 export const scenes = [
-  {
-    id: 'wolf-nachthemd', tale: 'wald',
-    msg: ['Ein Wolf liegt im Bett, trägt ein Nachthemd und fragt, ob ich seine Enkelin bin. Unter dem Bett sind Pfotenabdrücke aus Mehl. MEHL. So eins haben wir in der Küche!'],
+  // Finsterwald (Grimm)
+  { id: 'g-jaeger', tale: 'wald',
+    msg: ['Ein Jäger möchte mich retten. Ich sage, ich bin nicht in Gefahr. Er sagt, das könne er leider nicht berücksichtigen, ihm fehle bis Quartalsende eine Jungfrau in Not.'],
     choices: [
-      { say: 'Schau unters Bett und folge dem Mehl.', spur: 1, reply: ['Ich krieche drunter. Der Wolf hält es für ein Spiel. Aber die Abdrücke führen weiter, ich habe die Spur!'] },
-      { say: 'Sag Ja und frag nach Kuchen.', give: 'kuchen', reply: ['„Natürlich, Opi-Wolf!“ Er ist so gerührt, dass er mir ein Stück Kuchen einpackt.'] },
-      { say: 'Schrei und lauf.', pages: 2, reply: ['Ich renne. Im Kreis. Dreimal am selben Bett vorbei. Der Wolf zählt laut mit.'] },
-    ],
-  },
-  {
-    id: 'oma-strickt', tale: 'wald',
-    msg: ['Die Oma sitzt auf einem Baum und strickt. Sie sagt, sie wartet seit drei Auflagen darauf, dass mal jemand höflich ist.'],
+      { say: 'Sei kurz in Not, gegen Wegbeschreibung.', spur: 1, reply: ['Ich rufe dreimal „Huch“. Er trägt es in seine Liste ein und zeigt mir gerührt den Weg.'] },
+      { say: 'Biete an, stattdessen ihn zu retten.', give: 'gutachten', reply: ['Er weint. Das habe ihn noch nie jemand gefragt. Zum Dank bescheinigt er mir schriftlich alles, was ich will.'] },
+      { say: 'Erklär ihm, dass du Küchenjunge bist.', pages: 2, reply: ['Er hält einen Vortrag darüber, dass man das ja wohl noch „Jungfrau“ nennen dürfe.'] },
+    ] },
+  { id: 'g-hexe', tale: 'wald',
+    msg: ['Die Knusperhexe verkauft Pferde-Entwurmung gegen alles. Ich frage, ob das wirkt. Sie sagt, sie habe selbst recherchiert.'],
     choices: [
-      { say: 'Grüß artig und halte ihr die Wolle.', spur: 1, reply: ['Sie strahlt. „Den Suppengeruch habe ich links vom dritten Pilz gerochen.“ Na also!'] },
-      { say: 'Frag, ob sie fliegen kann.', give: 'feder', reply: ['Kann sie nicht. Aber sie schenkt mir eine Gänsefeder, „für Notfälle, die kitzlig sind“.'] },
-      { say: 'Schüttel den Baum.', pages: 2, reply: ['Sie bleibt oben. Dafür kommt alles Strickzeug runter. Ich brauche ewig, um mich auszuwickeln.'] },
-    ],
-  },
-  {
-    id: 'wegweiser', tale: 'wald',
-    msg: ['Ein Wegweiser mit drei Schildern: „Zur Oma“, „Abkürzung (ehrlich!)“ und eines, das nach Zwiebeln riecht.'],
+      { say: 'Kauf eine Tube.', pages: 2, reply: ['Ich habe jetzt keine Würmer und auch sonst nichts mehr, vor allem keine Zeit. Das Pferd möchte sein Medikament zurück.'] },
+      { say: 'Frag nach der Studie.', spur: 1, reply: ['Die Studie ist ein Zettel. Auf der Rückseite: mein Suppenrezept und ein Pfeil.'] },
+      { say: 'Nimm das Lebkuchendach als Beweismittel.', give: 'sonder', reply: ['Sie verbucht den Schaden als Sondervermögen und drückt mir die Urkunde in die Hand. Ich glaube, ich hafte jetzt.'] },
+    ] },
+  { id: 'g-wolf', tale: 'wald',
+    msg: ['Der Wolf trägt Nachthemd und sagt, er sei Opfer einer Kampagne. Man dürfe ja nicht mal mehr Großmütter essen.'],
     choices: [
-      { say: 'Folge der Nase zu den Zwiebeln.', spur: 1, reply: ['Zwiebeln lügen nie. Auf dem Weg liegt ein Fetzen aus meinem Rezeptbuch.'] },
-      { say: 'Nimm die Abkürzung.', pages: 2, reply: ['Die Abkürzung war eine Brombeerhecke mit Selbstbewusstsein. Ich sehe aus wie ein Nadelkissen.'] },
-      { say: 'Geh zur Oma, vielleicht gibt es was zu essen.', give: 'kuchen', goto: 'ball', reply: ['Die Tür der Oma führt nicht zur Oma. Aber neben der Tür stand Kuchen, den habe ich noch erwischt.'] },
-    ],
-  },
-  {
-    id: 'jaeger', tale: 'wald',
-    msg: ['Der Jäger hält mich für den Wolf. Er ist sehr kurzsichtig und sehr gründlich.'],
+      { say: 'Stimm ihm zu, ganz laut.', pages: 2, reply: ['Er bucht mich für seine Vortragsreihe „Canceln Sie mich“. Zwölf Städte, alle ausverkauft.'] },
+      { say: 'Leg ihm das Gutachten hin.', need: 'gutachten', spur: 2, reply: ['„Wolf vollumfänglich vegan.“ Er ist so erleichtert, dass er mich persönlich bis fast vor die Küchentür trägt.'] },
+      { say: 'Frag, wo die Großmutter jetzt ist.', spur: 1, reply: ['Er sagt „kein Kommentar“ und schaut auffällig nach links. Links riecht es nach Zwiebeln.'] },
+    ] },
+  { id: 'g-zwerge', tale: 'wald',
+    msg: ['Sieben Zwerge streiten, wer in ihrem Bettchen gelegen hat. Sechs sind sicher: Zugezogene aus dem Nachbarmärchen. Der siebte fragt, ob jemand nachgesehen hat.'],
     choices: [
-      { say: 'Bleib ruhig und lies ihm eine Suppe vor.', reply: ['Bei „Sellerie“ lässt er die Flinte sinken. Wölfe mögen keinen Sellerie. Glück gehabt.'] },
-      { say: 'Kitzel ihn mit der Feder.', need: 'feder', spur: 1, pages: 1, reply: ['Er lacht, bis ihm die Karte aus der Tasche fällt. Darauf: ein Kreuz bei „komischer Küchengeruch“!'] },
-      { say: 'Heul wie ein Wolf, um ihn zu verwirren.', pages: 2, reply: ['Das hat ihn nicht verwirrt. Das hat ihn bestätigt. Ich sitze lange in einem sehr kleinen Gebüsch.'] },
-    ],
-  },
-  {
-    id: 'wolf-hunger', tale: 'wald',
-    msg: ['Der Wolf steht vor mir, Magen knurrend. Er sagt, laut Drehbuch müsse er jetzt jemanden fressen, und sonst sei keiner da.'],
+      { say: 'Hilf dem siebten nachsehen.', spur: 1, reply: ['Es war der Zwergenchef selbst. Unter dem Kissen liegt außerdem ein Löffel aus meiner Küche.'] },
+      { say: 'Gründet einen Arbeitskreis.', pages: 2, reply: ['Wir einigen uns auf eine Tagesordnung. Für nächste Woche.'] },
+      { say: 'Frag, wer den Bergbau subventioniert.', give: 'sonder', reply: ['Alle verstummen. Dann schenken sie mir ein Sondervermögen, damit ich aufhöre zu fragen.'] },
+    ] },
+  { id: 'g-rumpel', tale: 'wald',
+    msg: ['Rumpelstilzchen bietet Stroh-zu-Gold als Geschäftsmodell an und sucht Anleger. Sicherheit: das erstgeborene Kind.'],
     choices: [
-      { say: 'Gib ihm den Kuchen.', need: 'kuchen', spur: 2, reply: ['Er weint vor Glück und trägt mich auf dem Rücken genau dorthin, wo es nach Lauch riecht. Riesensprung!'] },
-      { say: 'Biete an, ihm etwas zu kochen.', reply: ['Eintopf aus dem, was so wächst. Er ist satt, ich bin ganz, aber das hat gedauert.'] },
-      { say: 'Schlag ihm vor, erst die Gewerkschaft zu fragen.', goto: 'ball', reply: ['Während er telefoniert, schlüpfe ich durch eine Seitenecke. Tschüss, Wolf!'] },
-    ],
-  },
-  {
-    id: 'brunnen', tale: 'wald',
-    msg: ['Aus einem Brunnen ruft ein Frosch, er habe etwas gesehen. Er will dafür geküsst werden. Er ist in der völlig falschen Geschichte und weiß das.'],
+      { say: 'Verlang die Bilanz.', spur: 1, reply: ['Er reißt sich vor Wut entzwei. In der linken Hälfte steckt ein Wegweiser zu meiner Küche.'] },
+      { say: 'Investiere, das Gold ist digital.', pages: 2, reply: ['Das Stroh ist weg, das Gold auch. Er lebt jetzt auf einer Insel ohne Auslieferungsabkommen.'] },
+      { say: 'Sag seinen Namen und geh.', reply: ['Er bestreitet, so zu heißen, und verweist auf seine Anwälte. Ich gehe weiter.'] },
+    ] },
+  // Königsschloss (Grimm)
+  { id: 's-ferse', tale: 'schloss',
+    msg: ['Die Stiefschwester hat sich die Ferse abgeschnitten, damit der Schuh passt. So steht es bei Grimm. Der Prinz hat nichts gemerkt, er achtet nur auf innere Werte.'],
     choices: [
-      { say: 'Handel ihn auf Händeschütteln runter.', spur: 1, reply: ['Deal. „Ein Junge aus Buchstaben ist Richtung Küche gestolpert, das warst du, rückwärts.“ Eine Spur!'] },
-      { say: 'Küss ihn.', pages: 2, reply: ['Er wird ein Prinz. Ein sehr redseliger. Ich habe jetzt seine ganze Kindheit gehört.'] },
-      { say: 'Kitzel ihn mit der Feder.', need: 'feder', spur: 2, reply: ['Er lacht so sehr, dass er alles verrät, den ganzen Weg, mit Skizze!'] },
-    ],
-  },
-  {
-    id: 'stiefmutter', tale: 'ball',
-    msg: ['Die Stiefmutter drückt mir eine Schüssel Linsen in die Hand: „Sortieren, sofort!“ Zwischen den Linsen glitzert ein Suppenbuchstabe.'],
+      { say: 'Hol einen Verband und hör ihr zu.', spur: 1, reply: ['Sie sagt, sie wollte nie heiraten, das war Mutters Lebenslauf. Zum Dank verrät sie mir den Dienstbotengang.'] },
+      { say: 'Probier selbst den Schuh.', pages: 2, reply: ['Er passt. Ich brauche eine Stunde und einen Scheidungsanwalt, um da rauszukommen.'] },
+      { say: 'Stell dem Schuh ein Gutachten aus.', need: 'gutachten', spur: 2, reply: ['„Schuh befangen.“ Die Ehe wird annulliert, der Hof öffnet mir aus Versehen den Küchenausgang.'] },
+    ] },
+  { id: 's-frosch', tale: 'schloss',
+    msg: ['Die Prinzessin hat den Frosch an die Wand geworfen. So steht es bei Grimm. Danach haben sie geheiratet. Die Paartherapie läuft.'],
     choices: [
-      { say: 'Sortiere, und achte auf die Buchstaben.', spur: 1, reply: ['Die Buchstaben ergeben „HIER LANG“. Meine Suppe spricht mit mir. Endlich!'] },
-      { say: 'Ruf die Tauben.', give: 'feder', reply: ['Die Tauben erledigen alles in Sekunden und lassen eine Feder da. Eine Taube behauptet, sie sei eine Gans.'] },
-      { say: 'Sag, du seist gegen Linsen allergisch.', pages: 2, reply: ['Sie holt Erbsen. Sehr viele Erbsen. Ich sortiere bis in die übernächste Seite.'] },
-    ],
-  },
-  {
-    id: 'kuerbis', tale: 'ball',
-    msg: ['Die Fee hat meinen Kopf mit einem Kürbis verwechselt und will eine Kutsche aus mir machen.'],
+      { say: 'Schlag getrennte Brunnen vor.', spur: 1, reply: ['Beide atmen auf. Am Grund seines Brunnens, sagt er, riecht es seit Tagen nach Brühe.'] },
+      { say: 'Ergreif Partei.', pages: 2, reply: ['Egal welche. Sie sind sich sofort einig, gegen mich.'] },
+      { say: 'Frag, wer beim Küssen wen befördert hat.', give: 'ticket', reply: ['Langes Schweigen. Der Frosch schenkt mir sein Deutschlandticket, er komme ja eh nicht mehr weg.'] },
+    ] },
+  { id: 's-spiegel', tale: 'schloss',
+    msg: ['Der Zauberspiegel sagt, Schneewittchen sei die Schönste. Die Königin nennt ihn Lügenspiegel und gründet einen eigenen, der nur sie kennt.'],
     choices: [
-      { say: 'Zeig ihr höflich den echten Kürbis.', give: 'kern', reply: ['Sie entschuldigt sich, verzaubert den richtigen und schenkt mir einen Kern. „Wächst schnell“, sagt sie.'] },
-      { say: 'Lass dich verzaubern, Kutschen kommen rum.', pages: 2, goto: 'wald', reply: ['Ich bin eine Kutsche. Ich rolle weit. In die falsche Richtung. Um Mitternacht bin ich wieder ich, mit Muskelkater.'] },
-      { say: 'Frag sie nach dem Weg zur Suppenküche.', spur: 1, pages: 2, reply: ['Sie weiß es, erzählt aber zuerst von jeder ihrer Patentöchter. Immerhin: eine Spur.'] },
-    ],
-  },
-  {
-    id: 'schuhprobe', tale: 'ball',
-    msg: ['Der Prinz probiert allen einen Schuh an. Ich bin dran. Im Schuh steckt ein Zettel, der verdächtig nach Rezept aussieht.'],
+      { say: 'Frag den alten Spiegel nach deiner Küche.', spur: 1, reply: ['„Hinter den sieben Bergen, zweite Tür links.“ Endlich mal jemand mit Quellen.'] },
+      { say: 'Abonniere den neuen.', pages: 2, reply: ['Er findet mich auch sehr schön. Ich bleibe deutlich zu lange.'] },
+      { say: 'Lass dir bestätigen, dass du Gutachter bist.', give: 'gutachten', reply: ['Der neue Spiegel bestätigt alles. Er stellt mir sogar die Urkunde aus.'] },
+    ] },
+  { id: 's-dorn', tale: 'schloss',
+    msg: ['Dornröschen ist nach hundert Jahren wach und fragt, ob sie jetzt in Rente kann. Ein Prinz steht daneben und erwartet Dankbarkeit für den Kuss.'],
     choices: [
-      { say: 'Zieh den Zettel raus, bevor du den Fuß reinsteckst.', spur: 1, reply: ['Rezeptseite sieben! Die ist von mir. Hinten steht ein Pfeil.'] },
-      { say: 'Probier den Schuh ehrlich an.', pages: 2, reply: ['Er passt nicht. Der Prinz will es trotzdem noch elfmal versuchen.'] },
-      { say: 'Biete ihm Kuchen statt Fuß an.', need: 'kuchen', spur: 2, reply: ['Er hat seit dem Ball nichts gegessen. Aus Dank öffnet er mir die Küchentür des Schlosses: Von da ist es fast schon daheim!'] },
-    ],
-  },
-  {
-    id: 'uhr', tale: 'ball',
-    msg: ['Die große Uhr steht auf kurz vor zwölf und beschwert sich, dass sie immer nur dieselbe Stunde schlagen darf.'],
+      { say: 'Frag sie, ob sie geküsst werden wollte.', spur: 1, reply: ['Wollte sie nicht. Der Prinz muss zum Seminar, sie zeigt mir aus Dank die Küchentreppe.'] },
+      { say: 'Rechne ihre Rentenpunkte aus.', pages: 2, reply: ['Hundert Jahre Schlaf zählen nicht. Die Spindel auch nicht. Wir rechnen sehr lange.'] },
+      { say: 'Stopf das Loch in der Rentenkasse.', need: 'sonder', spur: 2, reply: ['Sie nennt mich Generationengerechtigkeit und lässt mich in der Staatskutsche heimfahren, fast bis vor die Tür.'] },
+    ] },
+  { id: 's-kaiser', tale: 'schloss',
+    msg: ['Der König eröffnet in neuen Kleidern den Schlossflughafen. Beides ist nicht vorhanden. Alle applaudieren.'],
     choices: [
-      { say: 'Hör ihr zu und lobe ihr Ticken.', spur: 1, reply: ['Gerührt flüstert sie: „Hinter meinem Pendel zieht es, und es zieht nach Brühe.“'] },
-      { say: 'Stell sie zurück, das gibt Zeit.', reply: ['Sie ist empört. Aber die Gäste tanzen alles noch mal, und ich komme ungesehen durch den Saal.'] },
-      { say: 'Stopf den Kürbiskern ins Räderwerk.', need: 'kern', spur: 2, reply: ['Eine Ranke wächst durch drei Seiten. Ich klettere dran hoch und sehe schon unseren Schornstein!'] },
-    ],
-  },
-  {
-    id: 'stiefschwestern', tale: 'ball',
-    msg: ['Die Stiefschwestern wollen wissen, wer ich bin. Wenn ich langweilig antworte, muss ich ihnen die Haare machen.'],
+      { say: 'Applaudiere und lauf unauffällig weiter.', reply: ['Funktioniert. Ich komme bis zum Gate, das es nicht gibt.'] },
+      { say: 'Sag, dass er nackt ist.', pages: 2, reply: ['Er nennt das eine Hetzkampagne. Ich sitze im Turm, Terminal 2, Eröffnung offen.'] },
+      { say: 'Frag nach dem Brandschutzplan.', spur: 1, reply: ['Panik. Im Durcheinander fällt ein Bauplan herunter, mit meiner Küche darauf.'] },
+    ] },
+  // Asgard (Edda)
+  { id: 'a-odin', tale: 'asgard',
+    msg: ['Odin hat ein Auge für Weisheit geopfert. Seitdem erklärt er Dinge, um die niemand gebeten hat, und das ohne räumliches Sehen.'],
     choices: [
-      { say: 'Sag: Hofkoch des Königs von Nirgendwo.', reply: ['Sie glauben es und lassen mich in Ruhe. Ich muss nur versprechen, mal Pudding vorbeizubringen.'] },
-      { say: 'Sag die Wahrheit, mit allen Suppen.', give: 'kuchen', reply: ['Bei Suppe vier schieben sie mir Kuchen hin, damit ich aufhöre.'] },
-      { say: 'Mach ihnen die Haare.', pages: 2, reply: ['Zwei Stunden Zöpfe. Ich finde darin eine Gabel, einen Ring und keine Spur.'] },
-    ],
-  },
-  {
-    id: 'garderobe', tale: 'ball',
-    msg: ['In der Garderobe hängt ein Mantel, der leise meinen Namen sagt. Daneben steht eine Tür mit „Nur für Nebenfiguren“.'],
+      { say: 'Unterbrich ihn mit einer konkreten Frage.', spur: 1, reply: ['Das ist ihm seit Jahrhunderten nicht passiert. Vor Schreck antwortet er: Meine Küche liegt unter der dritten Wurzel.'] },
+      { say: 'Hör dir alles an.', pages: 2, reply: ['Neun Welten, neun Kapitel, eine Meinung zum Gendern bei Walküren.'] },
+      { say: 'Lob seine Runen.', give: 'gutachten', reply: ['Geschmeichelt ritzt er mir eine Expertise. Inhalt: Der Überbringer hat recht.'] },
+    ] },
+  { id: 'a-thor', tale: 'asgard',
+    msg: ['Thor zeigt auf die Streifen am Himmel und verlangt Aufklärung. Die Walküren sagen, das seien sie selbst. Er sagt, genau das würde jemand sagen, der es ist.'],
     choices: [
-      { say: 'Ab durch die Tür, du bist eine Nebenfigur!', goto: 'wald', reply: ['Die Tür führt direkt in den Wald. Immerhin keine Stiefmutter.'] },
-      { say: 'Durchsuch die Manteltaschen.', spur: 1, reply: ['Darin: eine Suppenmarke aus unserer Küche. Hier war jemand von daheim!'] },
-      { say: 'Unterhalte dich mit dem Mantel.', pages: 2, reply: ['Er weiß nur meinen Namen, weil er am Etikett mitgelesen hat. Sonst weiß er viel über Motten.'] },
-    ],
-  },
-  {
-    id: 'erzaehler', tale: 'any',
-    msg: ['Der Erzähler hat den Faden verloren und behauptet, ich sei eine sprechende Teekanne.'],
+      { say: 'Behaupte, auch sein Hammer sei ferngesteuert.', pages: 2, reply: ['Er ist begeistert. Wir brauchen jetzt Aluhelme und einen Telegramkanal.'] },
+      { say: 'Frag ihn nach seinen Quellen.', reply: ['Er sagt: „Ein Video.“ Ich gehe, während er es sucht.'] },
+      { say: 'Biete an, die Streifen wegzuwischen.', spur: 1, reply: ['Von der Leiter aus sehe ich ganz Asgard und hinten, sehr klein, unseren Schornstein.'] },
+    ] },
+  { id: 'a-loki', tale: 'asgard',
+    msg: ['Loki berät alle Seiten gleichzeitig. Er hat gerade ein Papier mit „Phase 4: offene Feldschlacht“ verfasst und bestreitet, lesen zu können.'],
     choices: [
-      { say: 'Widersprich höflich, aber bestimmt.', reply: ['Er streicht die Teekanne durch. Ich habe nur noch kurz einen Henkel.'] },
-      { say: 'Spiel mit und pfeif.', pages: 2, reply: ['Er findet es so schön, dass er ein ganzes Teekapitel schreibt.'] },
-      { say: 'Kitzel ihn mit der Feder.', need: 'feder', spur: 1, reply: ['Vor Lachen verliest er sich und verrät die Seitenzahl meiner Küche!'] },
-    ],
-  },
-  {
-    id: 'kaffeefleck', tale: 'any',
-    msg: ['Ein Kaffeefleck! Riesig, braun, kommt näher. Darunter verschwinden ganze Sätze.'],
+      { say: 'Veröffentliche das Papier vor ihm.', spur: 1, reply: ['Er stellt es hektisch selbst online. Im Anhang, versehentlich: die Route zu meiner Küche.'] },
+      { say: 'Lass dich von ihm beraten.', pages: 2, reply: ['Er rät zum Koalitionsbruch. Ich habe nicht mal eine Koalition.'] },
+      { say: 'Verkauf ihm dein Gutachten.', need: 'gutachten', give: 'ticket', spur: 1, reply: ['Er zahlt mit Fahrkarte und Geheimnis. Beides möglicherweise echt.'] },
+    ] },
+  { id: 'a-walhall', tale: 'asgard',
+    msg: ['Walhall nimmt nur Helden mit Kampferfahrung. Am Einlass steht eine Walküre und fragt, ob ich schon mal in einem Kommentarbereich war.'],
     choices: [
-      { say: 'Spring von Wort zu Wort drüber.', reply: ['„Und“, „aber“, „plötzlich“. Geschafft. „Plötzlich“ war glitschig.'] },
-      { say: 'Surf drauf.', goto: 'wald', reply: ['Wheee! Ich lande, wo die Bäume sind, und rieche nach Bohne.'] },
-      { say: 'Warte, bis er trocknet.', pages: 2, reply: ['Kaffee trocknet im Märchen genau so langsam, wie du befürchtest.'] },
-    ],
-  },
-  {
-    id: 'lesezeichen', tale: 'any',
-    msg: ['Ein Lesezeichen schwingt von oben herein. Eine Seite riecht nach Suppe, die andere nach Rosen.'],
+      { say: 'Ja, unter einem Artikel zum Tempolimit.', spur: 1, reply: ['Sie salutiert. Ehrengäste dürfen durch die Küche, und jede Küche führt zu meiner.'] },
+      { say: 'Nein, ich habe ein Leben.', reply: ['„Zivilist“, sagt sie und winkt mich außen herum.'] },
+      { say: 'Verlang den Geschäftsführer.', pages: 2, reply: ['Der Geschäftsführer ist Odin. Siehe oben. Sehr viel oben.'] },
+    ] },
+  { id: 'a-ragnarok', tale: 'asgard',
+    msg: ['Krisengipfel: Der Fenriswolf frisst gleich die Sonne. Beschlossen wird eine Kommission, die bis nach dem Weltuntergang Vorschläge macht.'],
     choices: [
-      { say: 'Häng dich auf der Suppenseite dran.', spur: 1, reply: ['Ich segle ein gutes Stück und merke mir die Richtung. Spur!'] },
-      { say: 'Häng dich auf der Rosenseite dran.', goto: 'ball', reply: ['Duftet herrlich. Führt aber zum Ball.'] },
-      { say: 'Lass es vorbei, sicher ist sicher.', reply: ['Sicher. Und langweilig. Weiter zu Fuß.'] },
-    ],
-  },
-  {
-    id: 'zwerg', tale: 'any',
-    msg: ['Ein achter Zwerg, den niemand bestellt hat, will mir unbedingt helfen. Er heißt Ungefähr.'],
+      { say: 'Schlag vor, den Wolf anzuleinen.', reply: ['Als Verbotspolitik abgelehnt. Immerhin werde ich dabei nicht gefressen.'] },
+      { say: 'Finanziere eine Sonne auf Pump.', need: 'sonder', spur: 2, reply: ['Alle jubeln, keiner fragt nach. Ich darf den Sonnenwagen nehmen und bin fast daheim.'] },
+      { say: 'Schreib das Protokoll.', spur: 1, pages: 2, reply: ['Es dauert ewig. Aber wer Protokoll führt, hat den Lageplan.'] },
+    ] },
+  // Die lange Wanderung (Motive)
+  { id: 'b-adler', tale: 'berg',
+    msg: ['Ich frage, warum die neun nicht einfach zum Berg fliegen. Alle schauen auf den Boden. Der Zauberer sagt, über die Adler werde hier nicht gesprochen.'],
     choices: [
-      { say: 'Frag ihn nur nach der Richtung.', reply: ['„Da lang. Ungefähr.“ Es war wirklich nur ungefähr, aber geschadet hat es nicht.'] },
-      { say: 'Lass ihn führen.', pages: 2, reply: ['Wir besuchen seine sieben Kollegen. Jeden. Mit Führung durchs Bergwerk.'] },
-      { say: 'Back mit ihm: Gib ihm den Kürbiskern.', need: 'kern', spur: 2, reply: ['Er züchtet daraus sofort eine Kürbiskutsche mit Navigationssinn. Wir brettern fast bis daheim!'] },
-    ],
-  },
+      { say: 'Frag, wer die Adler-Lobby bezahlt.', spur: 1, reply: ['Der Zauberer wird blass und zeigt mir eine Abkürzung, wenn ich das nie wieder sage.'] },
+      { say: 'Bestell die Adler selbst.', pages: 2, reply: ['Warteschleife. „Ihr Anruf ist uns wichtig.“ Drei Kapitel lang.'] },
+      { say: 'Lauf halt mit.', reply: ['Landschaftsbeschreibung. Schöne. Sehr viele.'] },
+    ] },
+  { id: 'b-elben', tale: 'berg',
+    msg: ['Die Elben sind unsterblich, wunderschön und verlassen das Land, sobald es anstrengend wird. Gerade packen sie.'],
+    choices: [
+      { say: 'Halt eine Rede über Verantwortung.', pages: 2, reply: ['Sie antworten mit einem Lied. Vierzig Strophen. Auf Elbisch.'] },
+      { say: 'Frag, ob noch Platz auf dem Schiff ist.', give: 'ticket', reply: ['Nein. Aber sie überlassen mir ihre Fahrkarte für den Nahverkehr. Den werden sie nie brauchen.'] },
+      { say: 'Hilf tragen und lies die Umzugskartons.', spur: 1, reply: ['„Küche, fremd, nicht unsere.“ Mit Absenderadresse!'] },
+    ] },
+  { id: 'b-zug', tale: 'berg',
+    msg: ['Die Gefährten stehen am Gleis. Der Zug zum Schicksalsberg hat 3000 Jahre Verspätung wegen Personen im Gebirge.'],
+    choices: [
+      { say: 'Zeig das Deutschlandticket.', need: 'ticket', spur: 2, reply: ['Es gilt in keinem Zug, der kommt. Der Schaffner ist so verwirrt, dass er mich im Dienstabteil fast bis heim fährt.'] },
+      { say: 'Nimm den Schienenersatzverkehr.', pages: 2, reply: ['Ein Esel. Ohne Klimaanlage, ohne Ziel.'] },
+      { say: 'Geh zu Fuß am Gleis entlang.', spur: 1, reply: ['An Kilometer 4 liegt eine Lauchstange. Das ist kein Zufall, das ist eine Spur.'] },
+    ] },
+  { id: 'b-ring', tale: 'berg',
+    msg: ['Der Ringträger erklärt, der Ring verderbe jeden, außer ihn, er trage ihn nur aus Verantwortung. Dabei streichelt er ihn und sagt „meine Schuldenbremse“.'],
+    choices: [
+      { say: 'Lenk ihn mit dem Sondervermögen ab.', need: 'sonder', spur: 2, reply: ['Er lässt alles fallen und greift zu. Im Ring ist eingraviert, wo meine Küche liegt.'] },
+      { say: 'Sprich sanft über Therapie.', spur: 1, reply: ['Er weint und erzählt, dass er früher am Fluss gern Suppe roch. Flussabwärts also.'] },
+      { say: 'Nimm ihm den Ring weg.', pages: 2, reply: ['Er beißt. Danach reden wir lange über Haftung.'] },
+    ] },
+  { id: 'b-zauberer', tale: 'berg',
+    msg: ['Der Zauberer kommt nie zu spät, sagt er. Er sei genau dann da, wenn die Arbeit getan ist, für das Foto.'],
+    choices: [
+      { say: 'Mach das Foto, gegen Auskunft.', spur: 1, reply: ['Er posiert mit Schwert und Gummistiefeln und flüstert mir den Weg zu.'] },
+      { say: 'Bitte ihn um Hilfe.', pages: 2, reply: ['„Du sollst nicht vorbei“, sagt er und meint den Antrag, Zimmer 12, dienstags.'] },
+      { say: 'Lass dir seine Wunder bescheinigen.', give: 'gutachten', reply: ['Er unterschreibt ein leeres Blatt: „Trag ein, was gut aussieht.“'] },
+    ] },
+  // Weitere Szenen
+  { id: 'g-cookies', tale: 'wald',
+    msg: ['Hänsel streut Brotkrumen und fragt, ob ich alle Cookies akzeptiere. Es gibt nur den Knopf „Ja“ und einen sehr kleinen, sehr grauen.'],
+    choices: [
+      { say: 'Such den grauen Knopf und folge den Krumen.', spur: 1, reply: ['Nach 214 Partnern, denen Hänsel wichtig ist, führt die Spur erstaunlich sauber Richtung Küche.'] },
+      { say: 'Alles akzeptieren.', pages: 2, reply: ['Seitdem folgen mir drei Lebkuchenhändler und ein Anbieter für Ofenzubehör.'] },
+      { say: 'Iss die Krumen selbst.', reply: ['Datensparsamkeit. Schmeckt trocken.'] },
+    ] },
+  { id: 'g-bremen', tale: 'wald',
+    msg: ['Esel, Hund, Katze und Hahn wollen mit 63 in Rente und Musik machen. Ein Sprecher der Müller nennt das spätrömische Dekadenz.'],
+    choices: [
+      { say: 'Rechne dem Müller die Berufsjahre vor.', spur: 1, reply: ['Der Esel ist so dankbar, dass er mich ein Stück trägt. Er kennt den Weg, er hat früher Lauch geliefert.'] },
+      { say: 'Sing mit.', pages: 2, reply: ['Die Räuber fliehen. Die Nachbarn klagen. Ich bin jetzt Nebenkläger.'] },
+      { say: 'Schlag Umschulung zum Influencer vor.', give: 'ticket', reply: ['Der Hahn ist beleidigt und wirft mir seine Fahrkarte hin.'] },
+    ] },
+  { id: 's-rapunzel', tale: 'schloss',
+    msg: ['Die Hexe vermietet Rapunzel den Turm möbliert, ohne Treppe, und meldet jetzt Eigenbedarf an.'],
+    choices: [
+      { say: 'Prüf den Mietvertrag.', spur: 1, reply: ['Unwirksam, schon wegen der Haarklausel. Rapunzel zeigt mir vom Fenster aus, wo es nach Brühe raucht.'] },
+      { say: 'Kletter am Haar hoch.', pages: 2, reply: ['Sie verlangt Kaltmiete für den Aufstieg und warm für oben.'] },
+      { say: 'Biete an, den Turm zu kaufen.', need: 'sonder', spur: 2, reply: ['Die Hexe nimmt Schulden gern. Im Grundbuch steht als Nachbargrundstück: meine Küche.'] },
+    ] },
+  { id: 's-tisch', tale: 'schloss',
+    msg: ['Ein Tischlein-deck-dich steht im Hof. Der Kämmerer nennt es leistungslose Mahlzeit und will es sanktionieren.'],
+    choices: [
+      { say: 'Frag, was der Kämmerer selbst gekocht hat.', spur: 1, reply: ['Nichts. Er flüchtet und verliert sein Haushaltsbuch. Posten 12: „Küchenjunge, verlegt nach“.'] },
+      { say: 'Iss dich erst mal satt.', pages: 2, reply: ['Sieben Gänge. Gegen den achten hat das Tischlein selbst Bedenken.'] },
+      { say: 'Verlang ein Gutachten zur Bedürftigkeit.', give: 'gutachten', reply: ['Der Kämmerer liefert sofort eins. Das Ergebnis lässt er offen, zum Selbsteintragen.'] },
+    ] },
+  { id: 'a-braut', tale: 'asgard',
+    msg: ['Thors Hammer ist weg. Er bekommt ihn nur zurück, wenn er im Brautkleid erscheint. Er sagt, er sei nicht so einer, und fragt, ob es das auch in Flecktarn gibt.'],
+    choices: [
+      { say: 'Hilf ihm mit dem Schleier.', spur: 1, reply: ['Er sieht gut aus und weiß es. Gerührt wirft er den Hammer und schlägt mir eine Schneise Richtung Küche.'] },
+      { say: 'Halt einen Vortrag über traditionelle Männlichkeit.', pages: 2, reply: ['Er stimmt jedem Satz zu, im Kleid, stundenlang.'] },
+      { say: 'Biete dich als Brautjungfer an.', give: 'ticket', reply: ['Der Riese erstattet die Anreise. Behalte die Fahrkarte, sagt Thor, er fahre Bock.'] },
+    ] },
+  { id: 'a-mistel', tale: 'asgard',
+    msg: ['Alle Dinge haben geschworen, Baldur nicht zu verletzen. Nur die Mistel wurde nicht gefragt. Die IT von Asgard nennt das ein theoretisches Risiko.'],
+    choices: [
+      { say: 'Melde die Lücke schriftlich.', spur: 1, reply: ['Man zeigt mich zunächst an. Die Vorladung enthält meine vollständige Heimatadresse.'] },
+      { say: 'Probier die Mistel selbst aus.', pages: 2, reply: ['Jetzt ist es ein praktisches Risiko. Es folgt eine lange Anhörung.'] },
+      { say: 'Kauf eine Cyberversicherung auf Pump.', need: 'sonder', spur: 2, reply: ['Die Götter sind begeistert und schicken mich mit Sleipnir los. Acht Beine, erstaunlich schnell.'] },
+    ] },
+  { id: 'b-bruecke', tale: 'berg',
+    msg: ['Die Brücke in der Tiefe ist wegen Sanierung gesperrt bis zum Vierten Zeitalter. Darunter brennt ein Dämon, der sagt, er habe das seit Jahren gemeldet.'],
+    choices: [
+      { say: 'Hör dem Dämon zu.', spur: 1, reply: ['Endlich fragt jemand. Er kennt einen Versorgungstunnel, der unter einer Küche endet.'] },
+      { say: 'Ruf: „Du kommst hier nicht durch!“', pages: 2, reply: ['Er will gar nicht durch. Er will einen Termin. Wir stehen sehr dumm da.'] },
+      { say: 'Finanziere die Sanierung.', need: 'sonder', spur: 2, reply: ['Spatenstich sofort, mit Helm und Foto. Der Bauzug nimmt mich fast bis heim mit.'] },
+    ] },
+  { id: 'b-drache', tale: 'berg',
+    msg: ['Ein Drache liegt auf allem Gold des Reiches und nennt das seine schwarze Null. Die Brücken ringsum fallen ein.'],
+    choices: [
+      { say: 'Frag, wovon er eigentlich träumt.', spur: 1, reply: ['Von Suppe. Er beschreibt den Duft so genau, dass ich die Richtung weiß.'] },
+      { say: 'Klau einen Becher.', pages: 2, reply: ['Er merkt alles. Es folgen 40 Jahre Steuerfahndung, komprimiert.'] },
+      { say: 'Bescheinige ihm, dass Ausgeben männlich ist.', need: 'gutachten', spur: 2, reply: ['Er investiert sofort, zuerst in eine Straße. Sie führt an meiner Küche vorbei.'] },
+    ] },
+  // Überall
+  { id: 'x-erzaehler', tale: 'any',
+    msg: ['Der Erzähler erklärt, er berichte völlig neutral, und nennt mich im selben Satz „den sogenannten Küchenjungen“.'],
+    choices: [
+      { say: 'Verlang eine Gegendarstellung.', spur: 1, reply: ['Er druckt sie klein auf Seite 87, direkt neben die Wegbeschreibung zu meiner Küche.'] },
+      { say: 'Diskutier mit ihm.', pages: 2, reply: ['Er lädt mich in seine Talkrunde. Fünf Gäste, ein Thema, kein Ende.'] },
+      { say: 'Ignorier ihn.', reply: ['Er nennt das ein beredtes Schweigen. Sei’s drum.'] },
+    ] },
+  { id: 'x-amt', tale: 'any',
+    msg: ['Amt für Märchenwesen. Für die Heimkehr brauche ich Formular H, das man nur zu Hause bekommt.'],
+    choices: [
+      { say: 'Fax ihnen etwas.', spur: 1, reply: ['Das Fax versteht hier niemand zu bedienen. Aus Ehrfurcht stempeln sie mir die nächste Etappe.'] },
+      { say: 'Zieh eine Nummer.', pages: 2, reply: ['Ich habe die 4000. Aufgerufen wird die 3.'] },
+      { say: 'Lass dir ein Sondervermögen auszahlen.', give: 'sonder', reply: ['Das geht sofort und ohne Formular. Ich bin beunruhigt.'] },
+    ] },
+  { id: 'x-influencer', tale: 'any',
+    msg: ['Der gestiefelte Kater filmt mich für seinen Kanal und verspricht Reichweite. Sein Herr sei inzwischen Graf, „nur durch Mindset“.'],
+    choices: [
+      { say: 'Buch sein Coaching.', pages: 2, reply: ['Lektion eins: früh aufstehen. Lektion zwei: eine Mühle erben.'] },
+      { say: 'Frag, ob jemand meine Küche gepostet hat.', spur: 1, reply: ['Ja, als „Geheimtipp“. Mit Standort. Danke, Internet.'] },
+      { say: 'Tausch ein Interview gegen Reisegeld.', give: 'ticket', reply: ['Bezahlt wird in Sichtbarkeit und einer gebrauchten Fahrkarte.'] },
+    ] },
+  { id: 'x-ki', tale: 'any',
+    msg: ['Ein sprechendes Orakel namens KI kennt den Weg. Es antwortet sofort, sehr freundlich und mit drei erfundenen Brücken.'],
+    choices: [
+      { say: 'Frag nach und prüf die Brücken.', spur: 1, reply: ['Es entschuldigt sich, du habest völlig recht. Die vierte Brücke gibt es wirklich.'] },
+      { say: 'Lauf über die erste Brücke.', pages: 2, reply: ['Platsch. Es nennt das eine tolle Frage.'] },
+      { say: 'Lass dir ein Gutachten schreiben.', give: 'gutachten', reply: ['Zwölf Seiten in vier Sekunden, mit Quellen, die es gern gäbe.'] },
+    ] },
 ];
 
-export default { items, things, intro, wins, tales, scenes };
+// Kapitelende je Welt: geschafft oder Buch zu.
+export const chapters = {
+  wald: { won: 'Raus aus dem Finsterwald. Der Wolf winkt und kündigt ein Comeback an.', lost: 'Das Buch klappt zu, fällt vom Tisch und schlägt woanders auf. Den Wald verbuchen wir als Lernerfahrung.' },
+  schloss: { won: 'Raus aus dem Schloss. Zwei Ehen gerettet, eine beendet, Bilanz positiv.', lost: 'Das Buch klappt zu. Der Hof erklärt mein Scheitern zum Erfolg, und ich rutsche auf eine andere Seite.' },
+  asgard: { won: 'Raus aus Asgard. Der Weltuntergang wurde in den Ausschuss verwiesen.', lost: 'Das Buch klappt zu. In Asgard merkt es keiner, sie haben Sitzung. Ich purzle weiter.' },
+  berg: { won: 'Wanderung überstanden. Der Anhang bleibt ungelesen.', lost: 'Das Buch klappt zu, mitten in einem Lied. Ich nutze die Gelegenheit und verschwinde.' },
+};
+
+// Pims Ausreden für die Pause zwischen zwei Kapiteln.
+export const pauses = [
+  'Ich muss kurz in einen Schrank. Frag nicht. Melde mich.',
+  'Mittagspause. Ist tariflich, sagt der siebte Zwerg.',
+  'Ich stehe in einer Warteschleife beim Amt für Märchenwesen. Bis gleich. Oder 2031.',
+  'Der Akku meiner Feder ist leer. Ich suche eine Gans.',
+  'Ich brauche einen Moment. Bei mir läuft gerade ein Untersuchungsausschuss.',
+];
+export const wake = [
+  'Ich war fast eingeschlafen. Na gut.',
+  'Wecken ist in meinem Vertrag nicht vorgesehen. Es gibt keinen Vertrag. Weiter.',
+  'Ja! Ich bin wach. Was habe ich unterschrieben?',
+];
+
+export const detours = [
+  ['Ich bin daheim, nur über Umwege und eine Außenstelle. Und da ist {ding}.', 'Die Königin fragt nach den fehlenden Kapiteln. Ich verweise auf laufende Ermittlungen.'],
+  ['Daheim, irgendwie. {ding} habe ich wieder, der Rest meiner Würde kommt nach.', 'Ich nenne die Reise einen vollen Erfolg. Niemand hat mitgezählt.'],
+];
+
+// Orden für die persönliche Akte.
+export const medals = {
+  'won:wald': 'Goldene Wolfsmarke für Nachverdichtung mit Augenmaß',
+  'lost:wald': 'Ehrenmikrofon für Waldpodcasts',
+  'won:schloss': 'Schuhlöffel am Bande',
+  'lost:schloss': 'Teilnahmeurkunde der Arbeitsgruppe Schuhwerk',
+  'won:asgard': 'Runenkreuz für vertagte Weltuntergänge',
+  'lost:asgard': 'Sitzungsgeld in Walhall',
+  'won:berg': 'Wandernadel ohne Adlerbeteiligung',
+  'lost:berg': 'Anhang F in Kunstleder',
+  'end:heim': 'Verdienstkreuz für folgenlose Kenntnisnahme (alle Kapitel geschafft)',
+  'end:umweg': 'Orden der halben Sache',
+  'end:geblieben': 'Ehrenbürgerschaft im falschen Märchen',
+  'use:sonder': 'Großer Schuldenstern',
+  'use:gutachten': 'Siegel „unabhängig geprüft“',
+  'clean': 'Fleißbienchen: eine ganze Reise ohne Fehltritt',
+};
+
+export default { items, things, intro, tickers, wins, detours, tales, chapters, pauses, wake, medals, scenes };

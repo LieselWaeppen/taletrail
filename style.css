@@ -55,3 +55,15 @@ nav button:active { background: #12505acc; border-color: #7ffbe0; }
 /* Ruhe hinter dem Text */
 main { background: radial-gradient(90% 62% at 50% 62%, #030d16b8 40%, transparent 100%); }
 .old { color: #9ab4bd; }
+
+/* Akte und Pause */
+.tools { display: flex; gap: 16px; }
+#akte-open { background: none; border: 0; color: #9fc4cc; padding: 6px 0; font: italic 16px Cochin, Georgia, serif; }
+#away { text-align: center; color: #a9cdd4; font-style: italic; }
+dialog { margin: auto; width: min(92vw, 440px); max-height: 82dvh; overflow-y: auto; padding: 20px; background: #0b2233; color: #e4f1f4; border: 1px solid #4fb9b488; border-radius: 18px; }
+dialog::backdrop { background: #02080ecc; }
+dialog h2 { font-style: italic; color: #d9fbf6; }
+dialog ul { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+dialog li { padding: 8px 12px; border: 1px solid #4fb9b455; border-radius: 10px; }
+dialog li.locked { color: #6b8793; border-style: dashed; font-style: italic; }
+dialog button { width: 100%; min-height: 44px; background: none; color: inherit; border: 1px solid #4fb9b488; border-radius: 22px; font: inherit; }
