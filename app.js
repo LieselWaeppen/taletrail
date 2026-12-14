@@ -58,7 +58,7 @@ function render(from) {
   write(STATE, state);
   write(SEEN, seen);
   // Zum Anfang des Neuen springen, damit nichts ungelesen vorbeirauscht.
-  if (from === 0) log.scrollTop = log.scrollHeight;
+  if (from === 0) log.scrollTop = lastReply < 0 ? 0 : log.scrollHeight;
   else if (first) log.scrollTop += first.getBoundingClientRect().top - log.getBoundingClientRect().top - 60;
 }
 

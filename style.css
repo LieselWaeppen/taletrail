@@ -16,3 +16,42 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px; display: fl
 nav { display: flex; flex-direction: column; gap: 10px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); }
 nav button { min-height: 52px; padding: 10px 14px; background: transparent; color: #e9eef3; border: 1px solid #3a4a5c; border-radius: 10px; font: 17px/1.35 -apple-system, system-ui, sans-serif; }
 nav button:active { background: #16323a; border-color: #6fd3c7; }
+
+/* Nachtwald */
+body { position: relative; overflow: hidden; background: #04101a; color: #e4f1f4; font: 18px/1.6 -apple-system, system-ui, sans-serif; }
+header, main, nav { position: relative; z-index: 1; }
+#atmo { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 70% at 68% 12%, #2b6a7d 0%, #123a52 32%, #081e31 62%, #030b14 100%); }
+#atmo .moon { position: absolute; right: 14%; top: 5%; width: 74px; height: 74px; border-radius: 50%;
+  background: #cfeff0; opacity: .5; filter: blur(3px); box-shadow: 0 0 60px 30px #7fd6da55; }
+#atmo .wood { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #020a11; stroke-linecap: round; filter: drop-shadow(1px -1px 0 #3f8f9a55); }
+.fog { position: absolute; left: -40%; width: 180%; height: 40%; filter: blur(30px);
+  background: radial-gradient(closest-side at 30% 50%, #6fb9c455, transparent), radial-gradient(closest-side at 72% 60%, #4f8fb04d, transparent);
+  animation: drift 26s ease-in-out infinite alternate; }
+.fog.one { top: 22%; } .fog.two { bottom: -6%; animation-duration: 34s; animation-direction: alternate-reverse; }
+.flies i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #b8ffe4; box-shadow: 0 0 10px 3px #3df0c099; animation: float ease-in-out infinite; }
+@keyframes drift { to { transform: translateX(22%); } }
+@keyframes float { 0%, 100% { opacity: .1; transform: translate(0, 0); } 50% { opacity: .9; transform: translate(10px, -22px); } }
+
+header { border: 0; padding-bottom: 4px; }
+h1 { font: italic 30px/1.2 Cochin, 'Iowan Old Style', Baskerville, Georgia, serif; letter-spacing: .02em; text-transform: none; color: #d9fbf6; text-shadow: 0 0 14px #2fd9c4aa; }
+#new, #status { color: #9fc4cc; }
+#new { font: 15px -apple-system, system-ui, sans-serif; }
+#eyes { width: 118px; height: 47px; margin: 6px auto 0; animation: blink 7s infinite; }
+#eyes svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 9px #35f5c0cc); }
+@keyframes blink { 0%, 44%, 48%, 100% { transform: scaleY(1); opacity: 1; } 46% { transform: scaleY(.06); } 78% { opacity: 1; } 86% { opacity: .15; } 94% { opacity: 1; } }
+
+main { -webkit-mask-image: linear-gradient(transparent, #000 36px); mask-image: linear-gradient(transparent, #000 36px); padding-top: 30px; }
+.msg { text-shadow: 0 1px 3px #000, 0 0 12px #020a11; }
+.old { color: #8aa6b0; }
+.du { color: #7ff5dc; font-weight: 600; }
+.du.old { color: #4d9d93; }
+.buch { color: #b9dbe1; font-size: 15px; }
+nav button { background: #0b2a3acc; color: #e9fbfa; border: 1px solid #4fb9b488; border-radius: 26px; font: 17px/1.35 -apple-system, system-ui, sans-serif;
+  box-shadow: 0 0 18px #1fbfae33, inset 0 0 14px #2fd9c41f; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+nav button:active { background: #12505acc; border-color: #7ffbe0; }
+@media (prefers-reduced-motion: reduce) { .fog, .flies i, #eyes { animation: none; } .flies i { opacity: .6; } }
+/* Ruhe hinter dem Text */
+main { background: radial-gradient(90% 62% at 50% 62%, #030d16b8 40%, transparent 100%); }
+.old { color: #a7c0c8; }
+.du.old { color: #63b5a8; }
