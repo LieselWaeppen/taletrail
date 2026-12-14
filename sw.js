@@ -1,7 +1,7 @@
 // Erst Netz, dann Cache: neue Fassungen kommen an, offline läuft die letzte.
-const CACHE = 'taletrail-3f53cf96';
+const CACHE = 'taletrail-85606e1e';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'atmo.js', 'engine.js', 'content.js',
-  'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'manifest.webmanifest', 'icons/augen-180.png', 'icons/augen-192.png', 'icons/augen-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
