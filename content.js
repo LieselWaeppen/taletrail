@@ -1,7 +1,7 @@
 // Alle Spieltexte. Wer spielen will, sollte hier nicht lesen (Spoiler!).
 export const items = {
   gutachten: 'ein Gefälligkeitsgutachten',
-  ticket: 'ein Deutschlandticket',
+  ticket: 'ein Märchenticket',
   sonder: 'ein Sondervermögen (also Schulden)',
 };
 
@@ -9,25 +9,41 @@ export const things = ['meinen Kochlöffel', 'meine Schürze', 'meinen Salzstreu
 
 export const intro = [
   'Hallo. Hier Pim, Küchenjunge der Suppenkönigin. Ich wurde soeben ohne Anhörung aus meiner Geschichte entfernt.',
-  'Weg ist auch {ding}. Ohne das erkennt mich daheim niemand an. Zuständig ist offenbar keiner, also du.',
+  'Weg ist auch {ding}. Ohne das erkennt mich daheim niemand an.',
+  'Ich lande in der Märchenwelt. Dort stehen alle Geschichten in einem einzigen Band: Grimm, Edda und der Berg mit dem Ring, Tür an Tür. Alle teilen sich dieselbe Nachrichtenlage. Unten läuft Hörensagen 24, der Sender, der alles meldet und nichts überprüft.',
+  'Du wählst, was ich antworte. Jede Antwort verbraucht eine meiner Seiten, manche gleich zwei. Sind die Seiten alle, ist das Kapitel zu Ende.',
+  'In jedem Kapitel brauche ich vier Spuren. Gute Antworten bringen eine, manchmal zwei. Dann komme ich ins nächste Kapitel.',
+  'Für Besonderes bekomme ich Orden. Die sammle ich in meiner Akte. Du findest sie im Menü oben rechts, dort kannst du auch diese Regeln noch einmal lesen.',
 ];
 
 // Austauschbare Eilmeldungen: Hier lässt sich Tagesaktuelles nachlegen.
+// Eilmeldungen von Hörensagen 24. tale: Welt, zu der sie gehören, oder 'all'. Hier lässt sich Tagesaktuelles nachlegen.
 export const tickers = [
-  '+++ Rentenstreit im Dornröschenschloss: Koalition will noch einmal hundert Jahre darüber schlafen. +++',
-  '+++ Regierung beklagt: Unsere Erfolge kommen beim Volk nicht an. Volk bittet um Angabe, wann sie losgeschickt wurden. +++',
-  '+++ Sondervermögen entdeckt: Zwerge graben neue Schulden aus und nennen es Schatz. +++',
-  '+++ Deutsche Bahn: Siebenmeilenstiefel heute in umgekehrter Schuhreihung. +++',
-  '+++ Amt für Märchenwesen digitalisiert: Anträge können jetzt persönlich gefaxt werden. +++',
-  '+++ Kanzler der Zwerge kündigt Doppelwumms an. Zwei Zwerge leicht verletzt. +++',
-  '+++ Brandmauer um das Königreich steht. Katzenklappe laut Sprecher rein handwerklich. +++',
-  '+++ Heizungshammer: Hexe muss Ofen bis Jahresende auf Wärmepumpe umrüsten. Hänsel begrüßt das. +++',
-  '+++ Pflegekasse leer. Großmütter gebeten, sich gegenseitig zu fressen. Wolf prüft Klage. +++',
-  '+++ Untersuchungsausschuss: Zeuge Rumpelstilzchen kann sich an seinen Namen nicht erinnern. +++',
-  '+++ Maskenaffäre: König bestellt bei Vetter sechs Milliarden Tarnkappen. Keine auffindbar. Das sei der Sinn. +++',
-  '+++ Studie: Sieben von sieben Zwergen halten sich für die schweigende Mehrheit. +++',
-  '+++ Flughafen der Elben eröffnet. Fachleute sprechen von Fälschung. +++',
-  '+++ Fachkräftemangel: Zauberlehrlinge dürfen jetzt auch ohne Meister alles fluten. +++',
+  { tale: 'schloss', text: 'Rentenstreit im Dornröschenschloss: Koalition will noch einmal hundert Jahre darüber schlafen.' },
+  { tale: 'schloss', text: 'Regierung beklagt: Unsere Erfolge kommen beim Volk nicht an. Volk bittet um Angabe, wann sie losgeschickt wurden.' },
+  { tale: 'wald', text: 'Sondervermögen entdeckt: Zwerge graben neue Schulden aus und nennen es Schatz.' },
+  { tale: 'all', text: 'Märchenbahn: Siebenmeilenstiefel heute in umgekehrter Schuhreihung.' },
+  { tale: 'all', text: 'Amt für Märchenwesen digitalisiert: Anträge können jetzt persönlich gefaxt werden.' },
+  { tale: 'wald', text: 'Kanzler der Zwerge kündigt Doppelwumms an. Zwei Zwerge leicht verletzt.' },
+  { tale: 'schloss', text: 'Brandmauer um das Königreich steht. Katzenklappe laut Sprecher rein handwerklich.' },
+  { tale: 'wald', text: 'Heizungshammer: Hexe muss Ofen bis Jahresende auf Wärmepumpe umrüsten. Hänsel begrüßt das.' },
+  { tale: 'wald', text: 'Pflegekasse leer. Großmütter gebeten, sich gegenseitig zu fressen. Wolf prüft Klage.' },
+  { tale: 'schloss', text: 'Untersuchungsausschuss: Zeuge Rumpelstilzchen kann sich an seinen Namen nicht erinnern.' },
+  { tale: 'schloss', text: 'Maskenaffäre: König bestellt bei Vetter sechs Milliarden Tarnkappen. Keine auffindbar. Das sei der Sinn.' },
+  { tale: 'wald', text: 'Studie: Sieben von sieben Zwergen halten sich für die schweigende Mehrheit.' },
+  { tale: 'berg', text: 'Flughafen der Elben eröffnet. Eröffnungstermin: neun Jahre nach dem Eröffnungstermin.' },
+  { tale: 'all', text: 'Fachkräftemangel: Zauberlehrlinge dürfen jetzt auch ohne Meister alles fluten.' },
+  { tale: 'wald', text: 'Wolf weist Vorwürfe zurück: Er habe die Großmutter lediglich im Rahmen der Nachverdichtung bezogen.' },
+  { tale: 'asgard', text: 'Walhall meldet Vollbelegung. Neue Helden werden gebeten, erst nach dem Weltuntergang zu fallen.' },
+  { tale: 'asgard', text: 'Thor bestreitet, den Hammer verloren zu haben. Er habe ihn strategisch abgelegt.' },
+  { tale: 'asgard', text: 'Loki dementiert, Loki zu sein. Das Beweisfoto sei bearbeitet.' },
+  { tale: 'berg', text: 'Mordor führt Tempolimit ein: Schicksalsberg nur noch mit 30. Orks sprechen von Bevormundung.' },
+  { tale: 'berg', text: 'Gefährten melden: Zweites Frühstück verzögert sich. Laut Sprecher nicht verhandelbar.' },
+  { tale: 'berg', text: 'Adler weiterhin im Streik. Zauberer sagt, er habe nie davon gehört.' },
+  { tale: 'asgard', text: 'Fenriswolf frei: Götter verweisen auf ein laufendes Verfahren. Das Band sei bestellt, die Lieferung verzögere sich.' },
+  { tale: 'asgard', text: 'Bifröst wegen Wartungsarbeiten gesperrt. Ersatzverkehr: Raben, begrenzte Plätze.' },
+  { tale: 'berg', text: 'Elben verlassen Mittelerde in Rekordzahl. Sprecher: Wir kommen wieder, sobald es sich lohnt.' },
+  { tale: 'berg', text: 'Ring weiter unauffindbar. Besitzer meldet sich nicht, habe aber nichts zu verbergen.' },
 ];
 
 export const wins = [
@@ -43,7 +59,7 @@ export const wins = [
 
 export const tales = {
   wald: {
-    arrive: 'Finsterwald. +++ Wolf weist Vorwürfe zurück: Er habe die Großmutter lediglich im Rahmen der Nachverdichtung bezogen. +++',
+    arrive: 'Finsterwald. Hier hat jeder Baum eine Meinung und keiner ein Gutachten.',
     endings: [
       ['Das Buch ist zu. Ich bin jetzt Pressesprecher des Wolfs.', 'Mein erster Satz: „Die Großmutter hat unser Haus aus freien Stücken von innen besichtigt.“'],
       ['Schluss. Ich sitze im Wald und mache einen Podcast über Männer, die allein im Wald sitzen.', 'Der Jäger ist jede Folge zu Gast. Unaufgefordert.'],
@@ -111,18 +127,18 @@ export const scenes = [
     ] },
   // Königsschloss (Grimm)
   { id: 's-ferse', tale: 'schloss',
-    msg: ['Die Stiefschwester hat sich die Ferse abgeschnitten, damit der Schuh passt. So steht es bei Grimm. Der Prinz hat nichts gemerkt, er achtet nur auf innere Werte.'],
+    msg: ['Die Stiefschwester hat sich die Ferse abgeschnitten, damit der Schuh passt. Der Prinz hat nichts gemerkt, er achtet nur auf innere Werte.'],
     choices: [
       { say: 'Hol einen Verband und hör ihr zu.', spur: 1, reply: ['Sie sagt, sie wollte nie heiraten, das war Mutters Lebenslauf. Zum Dank verrät sie mir den Dienstbotengang.'] },
       { say: 'Probier selbst den Schuh.', pages: 2, reply: ['Er passt. Ich brauche eine Stunde und einen Scheidungsanwalt, um da rauszukommen.'] },
       { say: 'Stell dem Schuh ein Gutachten aus.', need: 'gutachten', spur: 2, reply: ['„Schuh befangen.“ Die Ehe wird annulliert, der Hof öffnet mir aus Versehen den Küchenausgang.'] },
     ] },
   { id: 's-frosch', tale: 'schloss',
-    msg: ['Die Prinzessin hat den Frosch an die Wand geworfen. So steht es bei Grimm. Danach haben sie geheiratet. Die Paartherapie läuft.'],
+    msg: ['Die Prinzessin hat den Frosch an die Wand geworfen. Danach haben sie geheiratet. Die Paartherapie läuft.'],
     choices: [
       { say: 'Schlag getrennte Brunnen vor.', spur: 1, reply: ['Beide atmen auf. Am Grund seines Brunnens, sagt er, riecht es seit Tagen nach Brühe.'] },
       { say: 'Ergreif Partei.', pages: 2, reply: ['Egal welche. Sie sind sich sofort einig, gegen mich.'] },
-      { say: 'Frag, wer beim Küssen wen befördert hat.', give: 'ticket', reply: ['Langes Schweigen. Der Frosch schenkt mir sein Deutschlandticket, er komme ja eh nicht mehr weg.'] },
+      { say: 'Frag, wer beim Küssen wen befördert hat.', give: 'ticket', reply: ['Langes Schweigen. Der Frosch schenkt mir sein Märchenticket, er komme ja eh nicht mehr weg.'] },
     ] },
   { id: 's-spiegel', tale: 'schloss',
     msg: ['Der Zauberspiegel sagt, Schneewittchen sei die Schönste. Die Königin nennt ihn Lügenspiegel und gründet einen eigenen, der nur sie kennt.'],
@@ -154,14 +170,14 @@ export const scenes = [
       { say: 'Lob seine Runen.', give: 'gutachten', reply: ['Geschmeichelt ritzt er mir eine Expertise. Inhalt: Der Überbringer hat recht.'] },
     ] },
   { id: 'a-thor', tale: 'asgard',
-    msg: ['Thor zeigt auf die Streifen am Himmel und verlangt Aufklärung. Die Walküren sagen, das seien sie selbst. Er sagt, genau das würde jemand sagen, der es ist.'],
+    msg: ['Thor zeigt auf die Streifen am Himmel und sagt, die Götter sprühten uns heimlich etwas ein. Die Walküren sagen, das seien ihre Flugbahnen. Er sagt, genau das würde jemand sagen, der es ist.'],
     choices: [
       { say: 'Behaupte, auch sein Hammer sei ferngesteuert.', pages: 2, reply: ['Er ist begeistert. Wir brauchen jetzt Aluhelme und einen Telegramkanal.'] },
       { say: 'Frag ihn nach seinen Quellen.', reply: ['Er sagt: „Ein Video.“ Ich gehe, während er es sucht.'] },
       { say: 'Biete an, die Streifen wegzuwischen.', spur: 1, reply: ['Von der Leiter aus sehe ich ganz Asgard und hinten, sehr klein, unseren Schornstein.'] },
     ] },
   { id: 'a-loki', tale: 'asgard',
-    msg: ['Loki berät alle Seiten gleichzeitig. Er hat gerade ein Papier mit „Phase 4: offene Feldschlacht“ verfasst und bestreitet, lesen zu können.'],
+    msg: ['Loki berät alle Seiten gleichzeitig. Er hat einen Plan geschrieben, in dem der Überfall auf die Götter „offene Feldschlacht“ heißt, und bestreitet, ihn je gelesen zu haben.'],
     choices: [
       { say: 'Veröffentliche das Papier vor ihm.', spur: 1, reply: ['Er stellt es hektisch selbst online. Im Anhang, versehentlich: die Route zu meiner Küche.'] },
       { say: 'Lass dich von ihm beraten.', pages: 2, reply: ['Er rät zum Koalitionsbruch. Ich habe nicht mal eine Koalition.'] },
@@ -175,7 +191,7 @@ export const scenes = [
       { say: 'Verlang den Geschäftsführer.', pages: 2, reply: ['Der Geschäftsführer ist Odin. Siehe oben. Sehr viel oben.'] },
     ] },
   { id: 'a-ragnarok', tale: 'asgard',
-    msg: ['Krisengipfel: Der Fenriswolf frisst gleich die Sonne. Beschlossen wird eine Kommission, die bis nach dem Weltuntergang Vorschläge macht.'],
+    msg: ['Krisengipfel: Der Wolf Sköll frisst gleich die Sonne. Beschlossen wird eine Kommission, die bis nach dem Weltuntergang Vorschläge macht.'],
     choices: [
       { say: 'Schlag vor, den Wolf anzuleinen.', reply: ['Als Verbotspolitik abgelehnt. Immerhin werde ich dabei nicht gefressen.'] },
       { say: 'Finanziere eine Sonne auf Pump.', need: 'sonder', spur: 2, reply: ['Alle jubeln, keiner fragt nach. Ich darf den Sonnenwagen nehmen und bin fast daheim.'] },
@@ -199,12 +215,12 @@ export const scenes = [
   { id: 'b-zug', tale: 'berg',
     msg: ['Die Gefährten stehen am Gleis. Der Zug zum Schicksalsberg hat 3000 Jahre Verspätung wegen Personen im Gebirge.'],
     choices: [
-      { say: 'Zeig das Deutschlandticket.', need: 'ticket', spur: 2, reply: ['Es gilt in keinem Zug, der kommt. Der Schaffner ist so verwirrt, dass er mich im Dienstabteil fast bis heim fährt.'] },
+      { say: 'Zeig das Märchenticket.', need: 'ticket', spur: 2, reply: ['Es gilt in keinem Zug, der kommt. Der Schaffner ist so verwirrt, dass er mich im Dienstabteil fast bis heim fährt.'] },
       { say: 'Nimm den Schienenersatzverkehr.', pages: 2, reply: ['Ein Esel. Ohne Klimaanlage, ohne Ziel.'] },
       { say: 'Geh zu Fuß am Gleis entlang.', spur: 1, reply: ['An Kilometer 4 liegt eine Lauchstange. Das ist kein Zufall, das ist eine Spur.'] },
     ] },
   { id: 'b-ring', tale: 'berg',
-    msg: ['Der Ringträger erklärt, der Ring verderbe jeden, außer ihn, er trage ihn nur aus Verantwortung. Dabei streichelt er ihn und sagt „meine Schuldenbremse“.'],
+    msg: ['Der Ringträger erklärt, der Ring verderbe jeden, außer ihn, er trage ihn nur aus Verantwortung. Dabei streichelt er ihn und sagt „mein Schatz“.'],
     choices: [
       { say: 'Lenk ihn mit dem Sondervermögen ab.', need: 'sonder', spur: 2, reply: ['Er lässt alles fallen und greift zu. Im Ring ist eingraviert, wo meine Küche liegt.'] },
       { say: 'Sprich sanft über Therapie.', spur: 1, reply: ['Er weint und erzählt, dass er früher am Fluss gern Suppe roch. Flussabwärts also.'] },
@@ -268,7 +284,7 @@ export const scenes = [
       { say: 'Finanziere die Sanierung.', need: 'sonder', spur: 2, reply: ['Spatenstich sofort, mit Helm und Foto. Der Bauzug nimmt mich fast bis heim mit.'] },
     ] },
   { id: 'b-drache', tale: 'berg',
-    msg: ['Ein Drache liegt auf allem Gold des Reiches und nennt das seine schwarze Null. Die Brücken ringsum fallen ein.'],
+    msg: ['Ein Drache liegt auf allem Gold des Reiches und nennt das Sparsamkeit. Die Brücken ringsum fallen ein.'],
     choices: [
       { say: 'Frag, wovon er eigentlich träumt.', spur: 1, reply: ['Von Suppe. Er beschreibt den Duft so genau, dass ich die Richtung weiß.'] },
       { say: 'Klau einen Becher.', pages: 2, reply: ['Er merkt alles. Es folgen 40 Jahre Steuerfahndung, komprimiert.'] },
@@ -314,13 +330,24 @@ export const chapters = {
 };
 
 // Pims Ausreden für die Pause zwischen zwei Kapiteln.
-export const pauses = [
-  'Ich muss kurz in einen Schrank. Frag nicht. Melde mich.',
-  'Mittagspause. Ist tariflich, sagt der siebte Zwerg.',
-  'Ich stehe in einer Warteschleife beim Amt für Märchenwesen. Bis gleich. Oder 2031.',
-  'Der Akku meiner Feder ist leer. Ich suche eine Gans.',
-  'Ich brauche einen Moment. Bei mir läuft gerade ein Untersuchungsausschuss.',
-];
+// Pims Pausen hängen vom Ausgang des Kapitels ab: Wer glatt durchkommt, wartet kurz.
+export const pauses = {
+  glatt: [
+    'Ich gönne mir einen Tee und eine Pressemitteilung über meinen Erfolg. Fünf Minuten.',
+    'Mittagspause. Ist tariflich, sagt der siebte Zwerg.',
+  ],
+  geschafft: [
+    'Ich muss kurz einen Schrank aufräumen. Frag nicht. Melde mich.',
+    'Ich brauche einen Moment. Bei mir läuft gerade ein Untersuchungsausschuss. Zum Glück nur als Zeuge.',
+  ],
+  verloren: [
+    'Ich muss mich sammeln. Aus einer Geschichte zu fallen ist keine Kleinigkeit, sagt das Amt.',
+    'Ich stehe in einer Warteschleife beim Amt für Märchenwesen. Bis gleich. Oder 2031.',
+    'Der Akku meiner Feder ist leer. Ich suche eine Gans.',
+  ],
+};
+// Wartezeit in Minuten je nach Verlauf.
+export const pauseMinutes = { glatt: 5, geschafft: 10, verloren: 20 };
 export const wake = [
   'Ich war fast eingeschlafen. Na gut.',
   'Wecken ist in meinem Vertrag nicht vorgesehen. Es gibt keinen Vertrag. Weiter.',
@@ -350,4 +377,4 @@ export const medals = {
   'clean': 'Fleißbienchen: eine ganze Reise ohne Fehltritt',
 };
 
-export default { items, things, intro, tickers, wins, detours, tales, chapters, pauses, wake, medals, scenes };
+export default { items, things, intro, tickers, wins, detours, tales, chapters, pauses, pauseMinutes, wake, medals, scenes };

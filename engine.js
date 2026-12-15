@@ -13,7 +13,10 @@ const shuffle = (list, rng) => {
 };
 
 const fill = (content, state, text) => text.replaceAll('{ding}', content.things[state.thing]);
-const say = (content, state, who, text) => state.log.push({ who, text: fill(content, state, text) });
+const say = (content, state, who, text) => {
+  const entry = { who, text: fill(content, state, text) };
+  state.log.push(entry);
+};
 const award = (state, id) => {
   if (!state.medals.includes(id)) state.medals.push(id);
 };
@@ -29,16 +32,18 @@ function nextScene(content, state, seen, rng) {
   return pick(sorted.filter((s) => rank(s) <= limit), rng);
 }
 
-// Jede zweite Szene bringt eine Eilmeldung, bevorzugt eine lange nicht gesehene.
+// Etwa jede dritte Szene bringt eine Eilmeldung, bevorzugt eine lange nicht gesehene.
 function ticker(content, state, seen, rng) {
-  if (state.used.length % 2 === 0) return;
+  if (state.used.length % 2 !== 0) return; // am Kapitelanfang und dann jede zweite Szene
   const rank = (i) => seen.lastIndexOf(`t:${i}`);
-  const all = content.tickers.map((_, i) => i);
+  const all = content.tickers.map((_, i) => i).filter((i) => ['all', state.tale].includes(content.tickers[i].tale) && !(state.news ?? []).includes(content.tickers[i].text));
+  if (!all.length) return;
   const lowest = Math.min(...all.map(rank));
   const i = pick(all.filter((n) => rank(n) === lowest), rng);
   if (rank(i) >= 0) seen.splice(rank(i), 1);
   seen.push(`t:${i}`);
-  say(content, state, 'buch', content.tickers[i]);
+  state.ticker = content.tickers[i].text;
+  (state.news ??= []).push(state.ticker);
 }
 
 function enter(content, state, seen, rng) {
@@ -49,7 +54,7 @@ function enter(content, state, seen, rng) {
   const old = seen.indexOf(scene.id);
   if (old >= 0) seen.splice(old, 1);
   seen.push(scene.id);
-  for (const text of scene.msg) say(content, state, 'pim', text);
+  scene.msg.forEach((text, i) => say(content, state, 'szene', text));
 }
 
 function startChapter(content, state, seen, rng) {
@@ -59,7 +64,7 @@ function startChapter(content, state, seen, rng) {
   state.pages = START_PAGES + (before === true ? 1 : 0);
   state.spur = 0;
   const bonus = before === true ? ' Rückenwind: eine Seite mehr.' : '';
-  say(content, state, 'buch', `Kapitel ${state.chapter + 1} von ${state.order.length}. ${content.tales[state.tale].arrive}${bonus}`);
+  say(content, state, 'kapitel', `Kapitel ${state.chapter + 1} von ${state.order.length}. ${content.tales[state.tale].arrive}${bonus}`);
   enter(content, state, seen, rng);
 }
 
@@ -74,6 +79,8 @@ export function createGame(content, { seen = [], rng = Math.random } = {}) {
     items: [],
     thing: Math.floor(rng() * content.things.length),
     used: [],
+    news: [],
+    ticker: null,
     sceneId: null,
     pause: false,
     slips: 0,
@@ -81,7 +88,7 @@ export function createGame(content, { seen = [], rng = Math.random } = {}) {
     over: null,
     log: [],
   };
-  for (const text of content.intro) say(content, state, 'pim', text);
+  content.intro.forEach((text, i) => say(content, state, 'pim', text));
   startChapter(content, state, seen, rng);
   return state;
 }
@@ -104,19 +111,18 @@ export function choose(content, state, index, { seen = [], rng = Math.random } =
   state.spur = Math.min(GOAL, state.spur + gain);
 
   const notes = [];
-  if (gain) notes.push(`Spur +${gain}`);
   if (choice.need) {
     state.items = state.items.filter((i) => i !== choice.need);
-    notes.push(`Eingesetzt: ${content.items[choice.need]}`);
+    notes.push(`Aus der Tasche genommen: ${content.items[choice.need]}`);
     if (content.medals[`use:${choice.need}`]) award(state, `use:${choice.need}`);
   }
   if (choice.give && !state.items.includes(choice.give)) {
     state.items.push(choice.give);
-    notes.push(`In der Tasche: ${content.items[choice.give]}`);
+    notes.push(`In der Tasche: ${content.items[choice.give]}. Später schaltet das eine Extra-Antwort frei`);
   }
   if (cost > 1) {
     state.slips++;
-    notes.push(`${cost} Seiten auf einmal!`);
+    notes.push(`Teurer Zug: ${cost} Seiten weg. Noch ${state.pages}, dann klappt das Buch zu`);
   }
   if (notes.length) say(content, state, 'buch', notes.join(' · '));
 
@@ -138,8 +144,12 @@ function endChapter(content, state, won, rng) {
   medal(content, state, `${won ? 'won' : 'lost'}:${state.tale}`);
 
   if (state.results.length < state.order.length) {
+    // Glatt durch (mindestens 4 Seiten übrig) = kurze Pause, knapp geschafft = mittel, verloren = lang.
+    const verlauf = !won ? 'verloren' : state.pages >= 4 ? 'glatt' : 'geschafft';
     state.pause = true;
-    say(content, state, 'pim', pick(content.pauses, rng));
+    state.pauseMinutes = content.pauseMinutes[verlauf];
+    say(content, state, 'pim', pick(content.pauses[verlauf], rng));
+    say(content, state, 'buch', `Kapitel ${state.results.length} von ${state.order.length} ist vorbei. Pim macht etwa ${state.pauseMinutes} Minuten Pause. Du kannst ihn auch gleich wecken.`);
     return state;
   }
 

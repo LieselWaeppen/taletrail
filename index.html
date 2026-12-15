@@ -18,12 +18,27 @@
   <header>
     <div class="top">
       <h1>Taletrail</h1>
-      <span class="tools"><button id="akte-open" type="button">Akte</button><button id="new" type="button">Neue Reise</button></span>
+      <span class="tools"><button id="menu-open" type="button">Menü</button></span>
     </div>
     <p id="status" aria-live="polite"></p>
   </header>
   <main id="log" aria-live="polite"></main>
   <nav id="choices" aria-label="Deine Antworten"></nav>
+  <div id="ticker" hidden><b>Hörensagen 24</b><div class="run"><span></span></div></div>
+  <dialog id="menu">
+    <h2>Menü</h2>
+    <div class="menu-list">
+      <button id="regeln-open" type="button">Spielregeln nachlesen</button>
+      <button id="akte-open" type="button">Orden</button>
+      <button id="new" type="button">Neue Reise</button>
+    </div>
+    <form method="dialog"><button>Schließen</button></form>
+  </dialog>
+  <dialog id="regeln">
+    <h2>Spielregeln</h2>
+    <div id="regeln-text"></div>
+    <form method="dialog"><button>Schließen</button></form>
+  </dialog>
   <dialog id="akte">
     <h2>Deine Akte</h2>
     <p id="akte-count"></p>
