@@ -1,5 +1,5 @@
 // Erst Netz, dann Cache: neue Fassungen kommen an, offline läuft die letzte.
-const CACHE = 'taletrail-e81f73ff';
+const CACHE = 'taletrail-5360c092';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'atmo.js', 'engine.js', 'content.js',
   'manifest.webmanifest', 'icons/augen-180.png', 'icons/augen-192.png', 'icons/augen-512.png'];
 
