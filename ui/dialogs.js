@@ -29,6 +29,20 @@ export function createRulesDialog(dialog) {
   };
 }
 
+// Erklärblatt zu einem Chip: Name, Bedeutung, aktueller Stand, Folge.
+export function createChipSheet(dialog) {
+  const slot = (name) => dialog.querySelector(`[data-slot="${name}"]`);
+  return {
+    open({ title, text, value, hint }) {
+      slot('title').textContent = title;
+      slot('text').textContent = text;
+      slot('value').textContent = value;
+      slot('hint').textContent = hint;
+      dialog.showModal();
+    },
+  };
+}
+
 export function createMedalsDialog(dialog) {
   const summary = dialog.querySelector('[data-slot="summary"]');
   const list = dialog.querySelector('[data-slot="list"]');

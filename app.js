@@ -8,8 +8,10 @@ import { createConversation } from './ui/conversation.js';
 import { createChoices } from './ui/choices.js';
 import { createStatus } from './ui/status.js';
 import { createTicker } from './ui/ticker.js';
-import { createMenu, createRulesDialog, createMedalsDialog } from './ui/dialogs.js';
+import { createMenu, createRulesDialog, createMedalsDialog, createChipSheet } from './ui/dialogs.js';
 import { runProlog } from './ui/prolog.js';
+import { createBackdrop } from './ui/backdrop.js';
+import { scenes } from './scenes.js';
 
 const PAUSE_DEFAULT_MINUTES = 20;
 const TICK_MS = 5000;
@@ -21,8 +23,10 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ui = {
   conversation: createConversation($('log'), { reducedMotion }),
   choices: createChoices($('choices')),
-  status: createStatus($('status')),
+  chip: createChipSheet($('chip')),
+  status: createStatus($('status'), (key) => ui.chip.open(vm.chipInfo(content, session.game, key))),
   ticker: createTicker($('ticker')),
+  backdrop: createBackdrop(document.body, document.querySelector('#atmo .slot'), scenes),
   rules: createRulesDialog($('rules')),
   medals: createMedalsDialog($('medals')),
   menu: createMenu($('menu'), {
@@ -44,8 +48,9 @@ const persist = () => saveAll({ session, seen, earned });
 
 function updateChrome() {
   const { game } = session;
-  ui.status.set(vm.statusLine(content, game));
-  if (game.spur > shownSpur) ui.status.flash();
+  ui.status.set(vm.statusChips(content, game));
+  ui.backdrop.set(vm.backdropFor(game, session.prologDone));
+  if (game.spur > shownSpur) ui.status.flash('spuren');
   shownSpur = game.spur;
   if (game.ticker) ui.ticker.show(vm.tickerRun(game.ticker)); else ui.ticker.hide();
   ui.menu.setMedalLabel(vm.medalLabel(content, earned));
@@ -86,6 +91,7 @@ function wakeUp(woken) {
   const from = session.game.log.length;
   delete session.game.until;
   resume(content, session.game, { seen, woken });
+  ui.conversation.clear(); // das neue Kapitel beginnt auf leerem Bildschirm
   return showGame(from, true);
 }
 
@@ -97,6 +103,7 @@ async function run() {
   const fromProlog = !session.prologDone;
   if (fromProlog) {
     setPhase('prolog');
+    ui.backdrop.set('prolog');
     const done = await runProlog({
       pages: vm.introPages(content, session.game),
       conversation: ui.conversation,
@@ -109,7 +116,7 @@ async function run() {
   }
   setPhase('game');
   ui.conversation.clear();
-  await showGame(0, fromProlog);
+  await showGame(vm.chapterStart(session.game.log), fromProlog);
 }
 
 function newJourney() {

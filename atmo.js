@@ -44,7 +44,7 @@ layer.id = 'atmo';
 layer.setAttribute('aria-hidden', 'true');
 layer.innerHTML = `<div class="moon"></div><div class="fog one"></div>
   <svg class="wood" viewBox="0 0 375 812" preserveAspectRatio="xMidYMid slice">${paths.join('')}</svg>
-  <div class="fog two"></div><div class="flies">${flies}</div>`;
+  <div class="slot"></div><div class="fog two"></div><div class="flies">${flies}</div><div class="tint"></div><div class="tint2"></div>`;
 document.body.prepend(layer);
 
 const eyes = document.createElement('div');

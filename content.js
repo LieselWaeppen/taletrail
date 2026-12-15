@@ -379,4 +379,12 @@ export const medals = {
   'clean': 'Fleißbienchen: eine ganze Reise ohne Fehltritt',
 };
 
-export default { items, things, intro, introSplit, tickers, wins, detours, tales, chapters, pauses, pauseMinutes, wake, medals, scenes };
+// Erklärblätter zu den Chips unter dem Titel: was die Zahl bedeutet und was sie bewirkt.
+export const chips = {
+  kapitel: { title: 'Kapitel', text: 'Eine Märchenwelt pro Kapitel, vier Kapitel je Reise.', hint: 'Dazwischen macht Pim Pause. Du kannst ihn jederzeit wecken.' },
+  seiten: { title: 'Seiten', text: 'Das sind die noch nicht verklebten Seiten in diesem Kapitel.', hint: 'Jede Antwort verbraucht eine, manche zwei. Bei 0 klappt das Buch zu.' },
+  spuren: { title: 'Spuren', text: 'Suppenflecken, die zu Pims Seite führen.', hint: 'Bei vier Spuren ist das Kapitel geschafft.' },
+  tasche: { title: 'Tasche', text: 'Gegenstände, die du eingesammelt hast.', hint: 'Jeder schaltet später eine Extra-Antwort frei („Aus der Tasche: …“).' },
+};
+
+export default { chips, items, things, intro, introSplit, tickers, wins, detours, tales, chapters, pauses, pauseMinutes, wake, medals, scenes };

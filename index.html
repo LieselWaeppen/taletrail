@@ -20,7 +20,7 @@
       <h1>Taletrail</h1>
       <span class="tools"><button id="menu-open" type="button">Menü</button></span>
     </div>
-    <p id="status" aria-live="polite"></p>
+    <div id="status" class="chips"></div>
   </header>
   <main id="log" aria-live="polite"></main>
   <nav id="choices" aria-label="Deine Antworten"></nav>
@@ -33,6 +33,13 @@
       <button type="button" data-action="restart">Neue Reise</button>
     </div>
     <form method="dialog"><button>Schließen</button></form>
+  </dialog>
+  <dialog id="chip">
+    <h2 data-slot="title"></h2>
+    <p data-slot="text"></p>
+    <p class="big" data-slot="value"></p>
+    <p class="hint" data-slot="hint"></p>
+    <form method="dialog"><button>Verstanden</button></form>
   </dialog>
   <dialog id="rules">
     <h2>Spielregeln</h2>

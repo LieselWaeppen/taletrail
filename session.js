@@ -21,8 +21,13 @@ export function migrate(raw) {
   return null;
 }
 
-// Ein gespeicherter Stand kann zu einer älteren Textfassung gehören.
+// Ein gespeicherter Stand kann zu einer älteren Textfassung gehören oder in sich nicht stimmen
+// (zum Beispiel ein Kapitel jenseits des letzten): Dann wird er verworfen statt einen leeren Bildschirm zu zeigen.
 export function isCompatible(content, session) {
   const g = session?.game;
-  return Boolean(g && (g.over || g.pause || content.scenes.some((s) => s.id === g.sceneId)));
+  if (!g || !Array.isArray(g.order) || !Array.isArray(g.results)) return false;
+  const resting = Boolean(g.pause || g.over);
+  const consistent = g.chapter >= 0 && g.chapter < g.order.length && g.order.includes(g.tale)
+    && g.results.length === g.chapter + (resting ? 1 : 0);
+  return consistent && (resting || content.scenes.some((s) => s.id === g.sceneId));
 }
