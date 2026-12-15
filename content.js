@@ -7,12 +7,14 @@ export const items = {
 
 export const things = ['meinen Kochlöffel', 'meine Schürze', 'meinen Salzstreuer'];
 
+// Die Intro hat zwei Seiten: Geschichte (bis introSplit), dann Regeln.
+export const introSplit = 3;
 export const intro = [
-  'Hallo. Hier Pim, Küchenjunge der Suppenkönigin. Ich wurde soeben ohne Anhörung aus meiner Geschichte entfernt.',
+  'Hallo. Hier Pim, Küchenjunge der Suppenkönigin. Ich habe Suppe auf das Märchenbuch geschüttet, Seite 394. Der Lektor hat den Fleck gestrichen und mich gleich mit, als Fehlerquelle. Ohne Anhörung.',
   'Weg ist auch {ding}. Ohne das erkennt mich daheim niemand an.',
-  'Ich lande in der Märchenwelt. Dort stehen alle Geschichten in einem einzigen Band: Grimm, Edda und der Berg mit dem Ring, Tür an Tür. Alle teilen sich dieselbe Nachrichtenlage. Unten läuft Hörensagen 24, der Sender, der alles meldet und nichts überprüft.',
-  'Du wählst, was ich antworte. Jede Antwort verbraucht eine meiner Seiten, manche gleich zwei. Sind die Seiten alle, ist das Kapitel zu Ende.',
-  'In jedem Kapitel brauche ich vier Spuren. Gute Antworten bringen eine, manchmal zwei. Dann komme ich ins nächste Kapitel.',
+  'Die Suppe klebt Seiten zusammen. Ich bin im Sammelband der Märchenwelt gelandet, wo Grimm, Edda und der Berg mit dem Ring Tür an Tür stehen. Unten läuft Hörensagen 24, der Sender, der alles meldet und nichts überprüft.',
+  'Du wählst, was ich antworte. Jede Antwort verbraucht eine Seite, manche gleich zwei. Sind alle Seiten verklebt, klappt das Buch zu und das Kapitel endet.',
+  'Vier Spuren brauche ich je Kapitel: Suppenflecken, die zu meiner Seite führen. Gute Antworten bringen eine, manchmal zwei.',
   'Für Besonderes bekomme ich Orden. Die sammle ich in meiner Akte. Du findest sie im Menü oben rechts, dort kannst du auch diese Regeln noch einmal lesen.',
 ];
 
@@ -48,12 +50,12 @@ export const tickers = [
 
 export const wins = [
   [
-    'Da liegt {ding}, in einer Akte mit dem Vermerk „Kenntnis genommen“. Dahinter riecht es nach Lauch.',
-    'Ich bin daheim. Die Königin fragt, wo ich war. Ich sage, daran habe ich keine Erinnerung. Sie befördert mich.',
+    'Da liegt {ding}, mitten auf Seite 394, in einer Akte mit dem Vermerk „Kenntnis genommen“. Der Fleck ist getrocknet, der Lektor erklärt ihn nachträglich zum Stilmittel.',
+    'Ich bin daheim. Die Königin fragt, wo ich war. Ich sage, im Lektorat, daran habe ich keine Erinnerung. Sie befördert mich.',
   ],
   [
-    'Die Spur endet hinter einer Brandmauer. Durch die Katzenklappe sehe ich meine Küche und {ding}.',
-    'Daheim. Die Suppe ist angebrannt. Ich habe bereits einen Schuldigen benannt. Es ist die Vorgängersuppe.',
+    'Die Spur endet hinter einer Brandmauer. Durch die Katzenklappe sehe ich Seite 394, meine Küche und {ding}.',
+    'Daheim. Die Suppe ist angebrannt. Ich habe bereits einen Schuldigen benannt: den Lektor. Er sagt, es sei die Vorgängersuppe.',
   ],
 ];
 
@@ -61,29 +63,29 @@ export const tales = {
   wald: {
     arrive: 'Finsterwald. Hier hat jeder Baum eine Meinung und keiner ein Gutachten.',
     endings: [
-      ['Das Buch ist zu. Ich bin jetzt Pressesprecher des Wolfs.', 'Mein erster Satz: „Die Großmutter hat unser Haus aus freien Stücken von innen besichtigt.“'],
-      ['Schluss. Ich sitze im Wald und mache einen Podcast über Männer, die allein im Wald sitzen.', 'Der Jäger ist jede Folge zu Gast. Unaufgefordert.'],
+      ['Das Buch ist zu. Ich bin jetzt Pressesprecher des Wolfs.', 'Mein erster Satz: „Die Großmutter hat unser Haus aus freien Stücken von innen besichtigt.“', 'Der Lektor lässt ausrichten: Seite 394 bleibe gestrichen, der Fleck sei stilprägend.'],
+      ['Schluss. Ich sitze im Wald und mache einen Podcast über Männer, die allein im Wald sitzen.', 'Der Jäger ist jede Folge zu Gast. Unaufgefordert.', 'Die Suppenkönigin schreibt, sie koche jetzt ohne mich. Es schmecke nach Aufbruch.'],
     ],
   },
   schloss: {
     arrive: 'Königsschloss. Der Hof sucht für den Prinzen eine Frau mit innerer Schönheit in Schuhgröße 36.',
     endings: [
-      ['Das Buch ist zu. Der Schuh hat mir gepasst, ich bin jetzt Prinzessin.', 'Erste Amtshandlung: Arbeitsgruppe Schuhwerk. Sie tagt noch.'],
-      ['Schluss. Ich wurde Hofberater. Niemand weiß wofür.', 'Mein Tagessatz ist höher als das Königreich.'],
+      ['Das Buch ist zu. Der Schuh hat mir gepasst, ich bin jetzt Prinzessin.', 'Erste Amtshandlung: Arbeitsgruppe Schuhwerk. Sie tagt noch.', 'Auf Seite 394 steht inzwischen eine Fußnote über mich. Ich habe sie nicht gelesen.'],
+      ['Schluss. Ich wurde Hofberater. Niemand weiß wofür.', 'Mein Tagessatz ist höher als das Königreich.', 'Der Lektor hat mich unter „Sonstiges“ eingetragen, auf Seite 394, in meiner Küche.'],
     ],
   },
   asgard: {
     arrive: 'Asgard. Das Ende der Welt ist seit Längerem angekündigt, die Götter prüfen noch die Zuständigkeit.',
     endings: [
-      ['Das Buch ist zu. Ragnarök wurde auf 2045 verschoben, technologieoffen.', 'Ich koche in Walhall. Die Gäste sind alle tot und trotzdem unzufrieden.'],
-      ['Schluss. Loki hat mir ein Ehrenamt vermittelt.', 'Ich bin jetzt Desinformationsbeauftragter. Also dafür, nicht dagegen.'],
+      ['Das Buch ist zu. Ragnarök wurde auf 2045 verschoben, technologieoffen.', 'Ich koche in Walhall. Die Gäste sind alle tot und trotzdem unzufrieden.', 'Seite 394 bleibt leer. Die Götter prüfen noch, wer dafür zuständig ist.'],
+      ['Schluss. Loki hat mir ein Ehrenamt vermittelt.', 'Ich bin jetzt Desinformationsbeauftragter. Also dafür, nicht dagegen.', 'Der Lektor meldet sich: Mein Fleck sei jetzt Fehlinformation. Eine Quelle nennt er nicht.'],
     ],
   },
   berg: {
     arrive: 'Die lange Wanderung. Neun Gefährten, ein Ring, ein Berg und keinerlei Schienenersatzverkehr.',
     endings: [
-      ['Das Buch ist zu. Wir laufen noch. Band drei, Anhang F.', 'Gegessen haben wir sieben Mal am Tag. Gelöst haben wir nichts.'],
-      ['Schluss. Ich habe den Ring behalten und eine Partei gegründet.', 'Programm: Er ist meins. Umfragewerte besorgniserregend gut.'],
+      ['Das Buch ist zu. Wir laufen noch. Band drei, Anhang F.', 'Gegessen haben wir sieben Mal am Tag. Gelöst haben wir nichts.', 'Seite 394 liegt irgendwo hinter Anhang F. Wir laufen weiter.'],
+      ['Schluss. Ich habe den Ring behalten und eine Partei gegründet.', 'Programm: Er ist meins. Umfragewerte besorgniserregend gut.', 'Der Lektor schreibt, mein Ring sei ein Tippfehler. Er hat recht und gibt es nicht zu.'],
     ],
   },
 };
@@ -291,8 +293,8 @@ export const scenes = [
       { say: 'Bescheinige ihm, dass Ausgeben männlich ist.', need: 'gutachten', spur: 2, reply: ['Er investiert sofort, zuerst in eine Straße. Sie führt an meiner Küche vorbei.'] },
     ] },
   // Überall
-  { id: 'x-erzaehler', tale: 'any',
-    msg: ['Der Erzähler erklärt, er berichte völlig neutral, und nennt mich im selben Satz „den sogenannten Küchenjungen“.'],
+  { id: 'x-lektor', tale: 'any',
+    msg: ['Der Lektor beugt sich über den Seitenrand und erklärt, er berichte völlig neutral. Im selben Satz nennt er mich „den sogenannten Küchenjungen“.'],
     choices: [
       { say: 'Verlang eine Gegendarstellung.', spur: 1, reply: ['Er druckt sie klein auf Seite 87, direkt neben die Wegbeschreibung zu meiner Küche.'] },
       { say: 'Diskutier mit ihm.', pages: 2, reply: ['Er lädt mich in seine Talkrunde. Fünf Gäste, ein Thema, kein Ende.'] },
@@ -355,8 +357,8 @@ export const wake = [
 ];
 
 export const detours = [
-  ['Ich bin daheim, nur über Umwege und eine Außenstelle. Und da ist {ding}.', 'Die Königin fragt nach den fehlenden Kapiteln. Ich verweise auf laufende Ermittlungen.'],
-  ['Daheim, irgendwie. {ding} habe ich wieder, der Rest meiner Würde kommt nach.', 'Ich nenne die Reise einen vollen Erfolg. Niemand hat mitgezählt.'],
+  ['Ich bin daheim, nur über Umwege und eine Außenstelle. Und da ist {ding}. Seite 394 klebt noch halb.', 'Die Königin fragt nach den fehlenden Kapiteln. Der Lektor nennt die Reise weitgehend erledigt. Ich verweise auf laufende Ermittlungen.'],
+  ['Daheim, irgendwie. {ding} habe ich wieder, der Rest meiner Würde kommt nach.', 'Auf Seite 394 steht jetzt ein Fleck mit meinem Namen. Ich nenne die Reise einen vollen Erfolg. Niemand hat mitgezählt.'],
 ];
 
 // Orden für die persönliche Akte.
@@ -377,4 +379,4 @@ export const medals = {
   'clean': 'Fleißbienchen: eine ganze Reise ohne Fehltritt',
 };
 
-export default { items, things, intro, tickers, wins, detours, tales, chapters, pauses, pauseMinutes, wake, medals, scenes };
+export default { items, things, intro, introSplit, tickers, wins, detours, tales, chapters, pauses, pauseMinutes, wake, medals, scenes };

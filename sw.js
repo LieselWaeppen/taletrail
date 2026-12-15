@@ -1,7 +1,6 @@
 // Erst Netz, dann Cache: neue Fassungen kommen an, offline läuft die letzte.
-const CACHE = 'taletrail-5360c092';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'atmo.js', 'engine.js', 'content.js',
-  'manifest.webmanifest', 'icons/augen-180.png', 'icons/augen-192.png', 'icons/augen-512.png'];
+const CACHE = 'taletrail-0bbbf759';
+const FILES = ["./","app.js","atmo.js","content.js","engine.js","icons/augen-180.png","icons/augen-192.png","icons/augen-512.png","index.html","manifest.webmanifest","persistence.js","selection.js","session.js","storage.js","style.css","text.js","ui/choices.js","ui/conversation.js","ui/dialogs.js","ui/dom.js","ui/prolog.js","ui/status.js","ui/ticker.js","view-model.js"]; // vom Build eingetragen: alle Dateien der App
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

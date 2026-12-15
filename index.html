@@ -28,21 +28,21 @@
   <dialog id="menu">
     <h2>Menü</h2>
     <div class="menu-list">
-      <button id="regeln-open" type="button">Spielregeln nachlesen</button>
-      <button id="akte-open" type="button">Orden</button>
-      <button id="new" type="button">Neue Reise</button>
+      <button type="button" data-action="rules">Spielregeln nachlesen</button>
+      <button type="button" data-action="medals">Orden</button>
+      <button type="button" data-action="restart">Neue Reise</button>
     </div>
     <form method="dialog"><button>Schließen</button></form>
   </dialog>
-  <dialog id="regeln">
+  <dialog id="rules">
     <h2>Spielregeln</h2>
-    <div id="regeln-text"></div>
+    <div data-slot="text"></div>
     <form method="dialog"><button>Schließen</button></form>
   </dialog>
-  <dialog id="akte">
+  <dialog id="medals">
     <h2>Deine Akte</h2>
-    <p id="akte-count"></p>
-    <ul id="akte-list"></ul>
+    <p data-slot="summary"></p>
+    <ul data-slot="list"></ul>
     <form method="dialog"><button>Schließen</button></form>
   </dialog>
   <script type="module" src="atmo.js"></script>

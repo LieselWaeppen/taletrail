@@ -1,18 +1,11 @@
 // Spiellogik ohne DOM, damit sie sich testen lässt.
+import { fillThing } from './text.js';
+import { pick, shuffle, nextScene, nextNews } from './selection.js';
+
 export const START_PAGES = 9;
 export const GOAL = 4;
 
-const pick = (list, rng) => list[Math.floor(rng() * list.length)];
-
-const shuffle = (list, rng) => {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  return list;
-};
-
-const fill = (content, state, text) => text.replaceAll('{ding}', content.things[state.thing]);
+const fill = (content, state, text) => fillThing(content, state.thing, text);
 const say = (content, state, who, text) => {
   const entry = { who, text: fill(content, state, text) };
   state.log.push(entry);
@@ -21,29 +14,13 @@ const award = (state, id) => {
   if (!state.medals.includes(id)) state.medals.push(id);
 };
 
-// Wählt eine Szene, die lange nicht (oder nie) zu sehen war.
-function nextScene(content, state, seen, rng) {
-  const here = content.scenes.filter((s) => s.tale === state.tale || s.tale === 'any');
-  let pool = here.filter((s) => !state.used.includes(s.id));
-  if (!pool.length) pool = here.filter((s) => s.id !== state.sceneId);
-  const rank = (s) => seen.lastIndexOf(s.id);
-  const sorted = [...pool].sort((a, b) => rank(a) - rank(b));
-  const limit = rank(sorted[Math.max(0, Math.ceil(sorted.length / 3) - 1)]);
-  return pick(sorted.filter((s) => rank(s) <= limit), rng);
-}
-
-// Etwa jede dritte Szene bringt eine Eilmeldung, bevorzugt eine lange nicht gesehene.
+// Eilmeldung am Kapitelanfang und dann in jeder zweiten Szene.
 function ticker(content, state, seen, rng) {
-  if (state.used.length % 2 !== 0) return; // am Kapitelanfang und dann jede zweite Szene
-  const rank = (i) => seen.lastIndexOf(`t:${i}`);
-  const all = content.tickers.map((_, i) => i).filter((i) => ['all', state.tale].includes(content.tickers[i].tale) && !(state.news ?? []).includes(content.tickers[i].text));
-  if (!all.length) return;
-  const lowest = Math.min(...all.map(rank));
-  const i = pick(all.filter((n) => rank(n) === lowest), rng);
-  if (rank(i) >= 0) seen.splice(rank(i), 1);
-  seen.push(`t:${i}`);
-  state.ticker = content.tickers[i].text;
-  (state.news ??= []).push(state.ticker);
+  if (state.used.length % 2 !== 0) return;
+  const text = nextNews(content, state, seen, rng);
+  if (!text) return;
+  state.ticker = text;
+  (state.news ??= []).push(text);
 }
 
 function enter(content, state, seen, rng) {
@@ -88,7 +65,6 @@ export function createGame(content, { seen = [], rng = Math.random } = {}) {
     over: null,
     log: [],
   };
-  content.intro.forEach((text, i) => say(content, state, 'pim', text));
   startChapter(content, state, seen, rng);
   return state;
 }

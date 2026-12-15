@@ -5,7 +5,6 @@ header { border-bottom: 1px solid #1d2530; padding: calc(12px + var(--sat, env(s
 header > *, main, nav { width: 100%; max-width: 640px; margin-inline: auto; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 h1 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #6fd3c7; }
-#new { background: none; border: 0; color: #7d8a99; padding: 6px 0; font: 14px -apple-system, system-ui, sans-serif; }
 #status { font-size: 13px; color: #7d8a99; }
 main { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: none; }
 .msg { flex: none; }
@@ -35,8 +34,7 @@ header, main, nav { position: relative; z-index: 1; }
 
 header { border: 0; padding-bottom: 4px; }
 h1 { font: italic 30px/1.2 Cochin, 'Iowan Old Style', Baskerville, Georgia, serif; letter-spacing: .02em; text-transform: none; color: #d9fbf6; text-shadow: 0 0 14px #2fd9c4aa; }
-#new, #status { color: #9fc4cc; }
-#new { font: italic 16px Cochin, Georgia, serif; }
+#status { color: #9fc4cc; }
 #eyes { width: 118px; height: 47px; margin: 6px auto 0; opacity: 0; animation: lurk 60s -40s infinite; }
 #eyes svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 9px #35f5c0cc); }
 /* Meist unsichtbar: etwa einmal pro Minute für fünf Sekunden. */
@@ -58,8 +56,7 @@ main { background: radial-gradient(90% 62% at 50% 62%, #030d16b8 40%, transparen
 
 /* Akte und Pause */
 .tools { display: flex; gap: 16px; }
-#akte-open { background: none; border: 0; color: #9fc4cc; padding: 6px 0; font: italic 16px Cochin, Georgia, serif; }
-#away { text-align: center; color: #a9cdd4; font-style: italic; }
+.note { text-align: center; color: #a9cdd4; font-style: italic; }
 dialog { margin: auto; width: min(92vw, 440px); max-height: 82dvh; overflow-y: auto; padding: 20px; background: #0b2233; color: #e4f1f4; border: 1px solid #4fb9b488; border-radius: 18px; }
 dialog::backdrop { background: #02080ecc; }
 dialog h2 { font-style: italic; color: #d9fbf6; }
@@ -89,8 +86,6 @@ dialog button { width: 100%; min-height: 44px; background: none; color: inherit;
 
 /* Kopfzeilen-Knöpfe: echte Tippflächen für Daumen */
 .tools { gap: 10px; }
-#akte-open, #new { white-space: nowrap; flex: none; min-height: 44px; min-width: 44px; padding: 0 14px; font: 16px Cochin, Georgia, serif; font-style: normal; color: #d3eef0; background: #0b2a3acc; border: 1px solid #4fb9b488; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; }
-#akte-open:active, #new:active { background: #16323a; border-color: #6fd3c7; }
 
 /* Akte: Liste scrollt, Schließen bleibt immer unten sichtbar */
 dialog[open] { display: flex; flex-direction: column; overflow: hidden; max-height: 86dvh; }
@@ -102,8 +97,12 @@ dialog form { padding-top: 4px; }
 #menu-open { white-space: nowrap; min-height: 44px; min-width: 44px; padding: 0 18px; font: 16px Cochin, Georgia, serif; color: #d3eef0; background: #0b2a3acc; border: 1px solid #4fb9b488; border-radius: 22px; }
 #menu-open:active { background: #16323a; border-color: #6fd3c7; }
 .menu-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-#menu button, #regeln button { width: 100%; min-height: 48px; padding: 0 14px; font: 17px Cochin, Georgia, serif; font-style: normal; color: #e4f1f4; background: #0b2a3acc; border: 1px solid #4fb9b488; border-radius: 24px; display: flex; align-items: center; justify-content: center; }
-#regeln-text { overflow-y: auto; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+#menu button, #rules button { width: 100%; min-height: 48px; padding: 0 14px; font: 17px Cochin, Georgia, serif; font-style: normal; color: #e4f1f4; background: #0b2a3acc; border: 1px solid #4fb9b488; border-radius: 24px; display: flex; align-items: center; justify-content: center; }
+#rules [data-slot="text"] { overflow-y: auto; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
 
 /* Die Zone für die Home-Anzeige bleibt dunkel; das rote Band liegt darüber. */
 body { padding-bottom: var(--sab, env(safe-area-inset-bottom)); }
+
+/* Prolog: Status und Laufband gehören erst zum Spiel. Die Phase setzt app.js. */
+body[data-phase="prolog"] #status { visibility: hidden; }
+body[data-phase="prolog"] #ticker { display: none; }
