@@ -1,6 +1,6 @@
 {
-  "name": "Taletrail",
-  "short_name": "Taletrail",
+  "name": "Hörensagen",
+  "short_name": "Hörensagen",
   "description": "Ein Textspiel: Bring Pim durch die falschen Märchen heim.",
   "lang": "de",
   "start_url": "./",

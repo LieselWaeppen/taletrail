@@ -12,14 +12,14 @@ export const introSplit = 3;
 export const intro = [
   'Hallo. Hier Pim, Küchenjunge der Suppenkönigin. Ich habe Suppe auf das Märchenbuch geschüttet, Seite 394. Der Lektor hat den Fleck gestrichen und mich gleich mit, als Fehlerquelle. Ohne Anhörung.',
   'Weg ist auch {ding}. Ohne das erkennt mich daheim niemand an.',
-  'Die Suppe klebt Seiten zusammen. Ich bin im Sammelband der Märchenwelt gelandet, wo Grimm, Edda und der Berg mit dem Ring Tür an Tür stehen. Unten läuft Hörensagen 24, der Sender, der alles meldet und nichts überprüft.',
+  'Die Suppe klebt Seiten zusammen. Ich bin im Sammelband der Märchenwelt gelandet, wo Grimm, Edda und der Berg mit dem Ring Tür an Tür stehen. Unten läuft Ausrufer 24, der Sender, der alles meldet und nichts überprüft.',
   'Du wählst, was ich antworte. Jede Antwort verbraucht eine Seite, manche gleich zwei. Sind alle Seiten verklebt, klappt das Buch zu und das Kapitel endet.',
   'Vier Spuren brauche ich je Kapitel: Suppenflecken, die zu meiner Seite führen. Gute Antworten bringen eine, manchmal zwei.',
   'Für Besonderes bekomme ich Orden. Die sammle ich in meiner Akte. Du findest sie im Menü oben rechts, dort kannst du auch diese Regeln noch einmal lesen.',
 ];
 
 // Austauschbare Eilmeldungen: Hier lässt sich Tagesaktuelles nachlegen.
-// Eilmeldungen von Hörensagen 24. tale: Welt, zu der sie gehören, oder 'all'. Hier lässt sich Tagesaktuelles nachlegen.
+// Eilmeldungen von Ausrufer 24. tale: Welt, zu der sie gehören, oder 'all'. Hier lässt sich Tagesaktuelles nachlegen.
 export const tickers = [
   { tale: 'schloss', text: 'Rentenstreit im Dornröschenschloss: Koalition will noch einmal hundert Jahre darüber schlafen.' },
   { tale: 'schloss', text: 'Regierung beklagt: Unsere Erfolge kommen beim Volk nicht an. Volk bittet um Angabe, wann sie losgeschickt wurden.' },
