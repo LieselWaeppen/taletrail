@@ -132,3 +132,8 @@ body[data-bg]:not([data-bg="wald"]) #atmo .moon { right: auto; left: 50%; margin
 .chip.flash { animation: flash 1.6s; border-color: #7ffbe0; box-shadow: 0 0 12px #3df0c077; }
 #chip [data-slot="value"] { font-size: 34px; line-height: 1.2; text-align: center; color: #d9fbf6; margin: 8px 0; }
 #chip [data-slot="hint"] { text-align: center; color: #a9cdd4; margin-bottom: 8px; }
+
+/* Tafel des Ausrufers zwischen den Szenen (Brecht, Python): eigene Zeile, mittig, mit dem Namen des Absenders in Rot (Rot gehört dem Ausrufer 24). */
+.msg.tafel { align-self: stretch; text-align: center; font-size: 15px; line-height: 1.4; color: #cfe8ec; border-top: 1px solid #4fb9b455; border-bottom: 1px solid #4fb9b455; padding: 8px 4px; }
+.msg.tafel.old { color: #a9c4cb; }
+.msg.tafel::before { content: attr(data-label); display: inline-block; background: #b3121f; color: #fff; font: 600 11px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; margin-right: 8px; vertical-align: 1px; }

@@ -1,18 +1,9 @@
 // Spiellogik ohne DOM, damit sie sich testen lässt.
-import { fillThing } from './text.js';
-import { pick, shuffle, nextScene, nextNews } from './selection.js';
+import { say, award, medal } from './log.js';
+import { pick, shuffle, nextScene, nextNews, transitionLine, sceneLines } from './selection.js';
 
 export const START_PAGES = 9;
 export const GOAL = 4;
-
-const fill = (content, state, text) => fillThing(content, state.thing, text);
-const say = (content, state, who, text) => {
-  const entry = { who, text: fill(content, state, text) };
-  state.log.push(entry);
-};
-const award = (state, id) => {
-  if (!state.medals.includes(id)) state.medals.push(id);
-};
 
 // Eilmeldung am Kapitelanfang und dann in jeder zweiten Szene.
 function ticker(content, state, seen, rng) {
@@ -23,7 +14,8 @@ function ticker(content, state, seen, rng) {
   (state.news ??= []).push(text);
 }
 
-function enter(content, state, seen, rng) {
+// Im laufenden Kapitel kündigt der Ausrufer den Wechsel auf einer Tafel an (Ort und Aufhänger); die erste Szene braucht keine.
+function enter(content, state, seen, rng, arriving = true) {
   ticker(content, state, seen, rng);
   const scene = nextScene(content, state, seen, rng);
   state.sceneId = scene.id;
@@ -31,7 +23,8 @@ function enter(content, state, seen, rng) {
   const old = seen.indexOf(scene.id);
   if (old >= 0) seen.splice(old, 1);
   seen.push(scene.id);
-  scene.msg.forEach((text, i) => say(content, state, 'szene', text));
+  if (arriving) say(content, state, 'tafel', scene.tafel, content.tafelLabel);
+  sceneLines(scene, state.picked ?? {}).forEach((text) => say(content, state, 'szene', text));
 }
 
 function startChapter(content, state, seen, rng) {
@@ -42,7 +35,8 @@ function startChapter(content, state, seen, rng) {
   state.spur = 0;
   const bonus = before === true ? ' Rückenwind: eine Seite mehr.' : '';
   say(content, state, 'kapitel', `Kapitel ${state.chapter + 1} von ${state.order.length}. ${content.tales[state.tale].arrive}${bonus}`);
-  enter(content, state, seen, rng);
+  if (state.chapter > 0) say(content, state, 'pim', transitionLine(content, state.order[state.chapter - 1], state.tale, before === true));
+  enter(content, state, seen, rng, false);
 }
 
 export function createGame(content, { seen = [], rng = Math.random } = {}) {
@@ -78,6 +72,8 @@ export function choicesFor(content, state) {
 export function choose(content, state, index, { seen = [], rng = Math.random } = {}) {
   const choice = choicesFor(content, state)[index];
   if (!choice) return state;
+  const scene = content.scenes.find((s) => s.id === state.sceneId);
+  (state.picked ??= {})[scene.id] = scene.choices.indexOf(choice); // Folgeszenen knüpfen an diese Antwort an
   say(content, state, 'du', choice.say);
   for (const text of choice.reply) say(content, state, 'pim', text);
 
@@ -106,11 +102,6 @@ export function choose(content, state, index, { seen = [], rng = Math.random } =
   if (state.pages <= 0) return endChapter(content, state, false, rng);
   enter(content, state, seen, rng);
   return state;
-}
-
-function medal(content, state, id) {
-  award(state, id);
-  say(content, state, 'buch', `Orden verliehen: ${content.medals[id]}`);
 }
 
 function endChapter(content, state, won, rng) {

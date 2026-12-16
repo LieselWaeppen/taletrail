@@ -10,16 +10,23 @@ export const shuffle = (list, rng) => {
   return list;
 };
 
-// Wählt eine Szene der laufenden Welt, die lange nicht zu sehen war.
+// Wählt die nächste Szene der laufenden Welt. Eine Folgeszene (`folge: { nach, zeilen }`) kommt sofort, wenn ihre Vorgängerszene in dieser
+// Reise gespielt wurde (die Antwort steht in `state.picked`); alle anderen Szenen werden nach Alter der letzten Sicht gewählt.
 export function nextScene(content, state, seen, rng) {
   const here = content.scenes.filter((s) => s.tale === state.tale || s.tale === 'any');
-  let pool = here.filter((s) => !state.used.includes(s.id));
-  if (!pool.length) pool = here.filter((s) => s.id !== state.sceneId);
+  const follow = here.find((s) => s.folge && state.picked?.[s.folge.nach] !== undefined && !state.used.includes(s.id));
+  if (follow) return follow;
+  const plain = here.filter((s) => !s.folge);
+  let pool = plain.filter((s) => !state.used.includes(s.id));
+  if (!pool.length) pool = plain.filter((s) => s.id !== state.sceneId);
   const rank = (s) => seen.lastIndexOf(s.id);
   const sorted = [...pool].sort((a, b) => rank(a) - rank(b));
   const limit = rank(sorted[Math.max(0, Math.ceil(sorted.length / 3) - 1)]);
   return pick(sorted.filter((s) => rank(s) <= limit), rng);
 }
+
+// Die Zeilen einer Szene: bei einer Folgeszene zuerst die Zeile zur gewählten Antwort der Vorgängerszene.
+export const sceneLines = (scene, picked) => [...(scene.folge ? [scene.folge.zeilen[picked[scene.folge.nach]]] : []), ...scene.msg];
 
 // Wählt eine Meldung der laufenden Welt (oder für alle), die in dieser Reise noch nicht lief.
 export function nextNews(content, state, seen, rng) {
@@ -35,3 +42,6 @@ export function nextNews(content, state, seen, rng) {
   seen.push(`t:${i}`);
   return t.text;
 }
+
+// Übergang beim Kapitelwechsel: ein Gast der alten Welt rutscht mit, je nach Ausgang des letzten Kapitels.
+export const transitionLine = (content, from, to, won) => content.transitions[from]?.[to]?.[won ? 'won' : 'lost'];

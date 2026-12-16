@@ -19,6 +19,7 @@ export function createConversation(root, { reducedMotion = false } = {}) {
 
   const bubble = (m) => {
     const p = h('p', `msg ${m.who}`);
+    if (m.label) p.dataset.label = m.label; // Tafeln tragen den Namen des Absenders (CSS zeigt ihn davor)
     p.append(h('span', '', m.text));
     return p;
   };

@@ -4,7 +4,7 @@
 const INK = '#020a11';
 const RIMF = 'filter="url(#rim)"';
 const art = {
-  schloss: `<svg class="scene" viewBox="0 0 375 812" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".55"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/><g transform="translate(0 -70)"><defs><filter id="rim"><feDropShadow dx="0" dy="-1" stdDeviation="0" flood-color="#3f8f9a" flood-opacity=".6"/></filter></defs>
+  schloss: `<svg class="scene" viewBox="0 0 375 812" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".48"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/><g transform="translate(0 -70)"><defs><filter id="rim"><feDropShadow dx="0" dy="-1" stdDeviation="0" flood-color="#3f8f9a" flood-opacity=".6"/></filter></defs>
     <g fill="${INK}" ${RIMF}>
       <path d="M40 812V560h26V520l14-26 14 26v40h22V530l16-34 16 34v30h20V470l18-40 18 40v90h22V430l24-58 24 58v130h24V470l18-40 18 40v90h20V530l16-34 16 34v30h22V520l14-26 14 26v40h26V812z"/>
       <path d="M150 812V640a38 38 0 0176 0V812z" fill="#030b14"/>
@@ -12,11 +12,11 @@ const art = {
     <g stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round" ${RIMF}>
       <path d="M-5 812C40 700 10 640 60 580s20-90 70-120"/><path d="M380 812C330 710 365 650 315 590s-10-90-60-125"/>
       <path d="M60 580l-22-10M130 460l-18-4M315 590l24-8M255 465l16-6"/></g>
-    <g fill="#9dfbe4" opacity=".9"><rect x="176" y="448" width="6" height="12"/><rect x="194" y="448" width="6" height="12"/><rect x="104" y="510" width="5" height="10"/><rect x="266" y="506" width="5" height="10"/><rect x="62" y="548" width="5" height="9"/><rect x="306" y="548" width="5" height="9"/></g></g></svg>`,
+    <g fill="#4fb9b4" opacity=".18"><rect x="77" y="534" width="5" height="10"/><rect x="129" y="540" width="5" height="10"/><rect x="183" y="492" width="6" height="12"/><rect x="238" y="458" width="6" height="12"/><rect x="256" y="458" width="6" height="12"/><rect x="247" y="496" width="6" height="12"/><rect x="313" y="492" width="6" height="12"/><rect x="365" y="540" width="5" height="10"/></g></g></svg>`,
   asgard: `<svg class="scene" viewBox="0 0 375 812" preserveAspectRatio="xMidYMax slice"><defs><filter id="rim"><feDropShadow dx="0" dy="-1" stdDeviation="0" flood-color="#3f8f9a" flood-opacity=".6"/></filter>
-    <linearGradient id="br" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4fb9b4"/><stop offset=".6" stop-color="#9fd8ff"/><stop offset="1" stop-color="#c9b8ff"/></linearGradient></defs>
-    <defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".55"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/><g transform="translate(0 -40)">
-    <path d="M-30 812Q70 690 150 600L164 594Q96 706 40 812Z" fill="url(#br)" opacity=".8"/>
+    <linearGradient id="br" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4fb9b4"/><stop offset=".6" stop-color="#7fb2e0"/><stop offset="1" stop-color="#a79ae0"/></linearGradient></defs>
+    <defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".48"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/><g transform="translate(0 -40)">
+    <path d="M-30 812Q70 690 150 600L164 594Q96 706 40 812Z" fill="url(#br)" opacity=".17"/>
     <g fill="${INK}" ${RIMF}>
       <path d="M146 592H348L330 636 316 676 296 720 282 668 262 704 244 640 222 676 206 624 186 660 170 620Z"/>
       <path d="M176 592V530h134V592z"/>
@@ -24,19 +24,19 @@ const art = {
       <path d="M243 474V446M214 494V470M272 494V470" stroke="${INK}" stroke-width="3"/>
       <path d="M0 812V740Q60 720 100 744V812zM375 812V760Q330 744 300 776V812z"/></g>
     <g fill="none" stroke="#4fb9b4" stroke-width="1.6" opacity=".7"><circle cx="198" cy="566" r="9"/><circle cx="226" cy="566" r="9"/><circle cx="254" cy="566" r="9"/><circle cx="282" cy="566" r="9"/></g>
-    <g fill="#9dfbe4" opacity=".9"><rect x="236" y="500" width="6" height="12"/><rect x="250" y="500" width="6" height="12"/></g></g></svg>`,
+    <g fill="#4fb9b4" opacity=".18"><rect x="236" y="500" width="6" height="12"/><rect x="250" y="500" width="6" height="12"/></g></g></svg>`,
 
-  berg: `<svg class="scene" viewBox="0 0 375 812" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".55"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/><g transform="translate(0 -70)"><defs><filter id="rim"><feDropShadow dx="0" dy="-1" stdDeviation="0" flood-color="#3f8f9a" flood-opacity=".6"/></filter>
-    <radialGradient id="rg"><stop offset="0" stop-color="#e6ffee"/><stop offset="1" stop-color="#4dffc3" stop-opacity="0"/></radialGradient></defs>
+  berg: `<svg class="scene" viewBox="0 0 375 812" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".48"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/><g transform="translate(0 -70)"><defs><filter id="rim"><feDropShadow dx="0" dy="-1" stdDeviation="0" flood-color="#3f8f9a" flood-opacity=".6"/></filter>
+    </defs>
     <g fill="#04141f" opacity=".85" ${RIMF}><path d="M-10 812V560l60-50 40 30 70-90 60 80 40-30 70 70 60-40 70 90V812z"/></g>
     <g fill="${INK}" ${RIMF}><path d="M-10 812V640l50-60 36 40 60-130 50 100 36-40 80 110 40-50 60 70 50-20V812z"/>
       <path d="M-10 812V730l70-50 50 40 60-70 70 80 50-30 60 50 60-30 50 40V812z"/></g>
     <circle cx="160" cy="426" r="8" fill="none" stroke="#e6ffee" stroke-width="2.5"/>
-    <g fill="#9dfbe4" opacity=".9"><circle cx="90" cy="690" r="3"/><circle cx="104" cy="694" r="3"/><circle cx="118" cy="690" r="3"/></g></g></svg>`,
+    <g fill="#4fb9b4" opacity=".18"><circle cx="90" cy="690" r="3"/><circle cx="104" cy="694" r="3"/><circle cx="118" cy="690" r="3"/></g></g></svg>`,
 };
 
 // Weitere Hintergründe: Wald (neu) und die Bildschirme Prolog, Pause, Ende
-const GLOW = '<defs><filter id="rim"><feDropShadow dx="0" dy="-1" stdDeviation="0" flood-color="#3f8f9a" flood-opacity=".6"/></filter><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".55"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient><linearGradient id="path" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fd6da" stop-opacity=".5"/><stop offset="1" stop-color="#7fd6da" stop-opacity=".05"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/>';
+const GLOW = '<defs><filter id="rim"><feDropShadow dx="0" dy="-1" stdDeviation="0" flood-color="#3f8f9a" flood-opacity=".6"/></filter><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a7d" stop-opacity="0"/><stop offset=".55" stop-color="#2f7d90" stop-opacity=".48"/><stop offset="1" stop-color="#14495c" stop-opacity=".9"/></linearGradient><linearGradient id="path" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fd6da" stop-opacity=".12"/><stop offset="1" stop-color="#7fd6da" stop-opacity=".03"/></linearGradient></defs><rect y="260" width="375" height="552" fill="url(#hz)"/>';
 const sc = (inner) => `<svg class="scene" viewBox="0 0 375 812" preserveAspectRatio="xMidYMax slice">${GLOW}<g transform="translate(0 -70)">${inner}</g></svg>`;
 // Neue Szenen ohne Versatz: y entspricht der Bildschirmhöhe. Die Hauptsache liegt zwischen Text und Antworten (y 400 bis 560).
 const sc2 = (inner) => `<svg class="scene" viewBox="0 0 375 812" preserveAspectRatio="xMidYMax slice">${GLOW}${inner}</svg>`;
@@ -65,7 +65,7 @@ function ink(cx, cy, r) {
     return `<circle cx="${(cx + Math.cos(a) * k).toFixed(1)}" cy="${(cy + Math.sin(a) * k * sq).toFixed(1)}" r="${rnd(1.2, 3.4).toFixed(1)}"/>`;
   }).join('');
   return `<g fill="#01070d" stroke="#4fb9b4" stroke-opacity=".4" stroke-width="1"><path d="${d}"/>${drops}</g>
-  <ellipse cx="${(cx - r * 0.3).toFixed(1)}" cy="${(cy - r * 0.25).toFixed(1)}" rx="${(r * 0.26).toFixed(1)}" ry="${(r * 0.13).toFixed(1)}" fill="#cfeff0" opacity=".3" transform="rotate(-25 ${cx - r * 0.3} ${cy - r * 0.25})"/>`;
+  <ellipse cx="${(cx - r * 0.3).toFixed(1)}" cy="${(cy - r * 0.25).toFixed(1)}" rx="${(r * 0.26).toFixed(1)}" ry="${(r * 0.13).toFixed(1)}" fill="#cfeff0" opacity=".07" transform="rotate(-25 ${cx - r * 0.3} ${cy - r * 0.25})"/>`;
 }
 // Kochlöffel: Stiel, der zur Laffe hin breiter wird, mit hellem Rand. Gezeichnet senkrecht, dann gedreht.
 const spoon = (x, y, deg) => `<g transform="translate(${x} ${y}) rotate(${deg}) scale(.62)" fill="${INK}" stroke="#4fb9b4" stroke-opacity=".55" stroke-width="1.2">
@@ -91,8 +91,8 @@ art.pause = sc(`<g ${RIMF}>
   <path d="M118 650Q118 740 187 748Q256 740 256 650Z" fill="${INK}"/>
   <path d="M106 650H268" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>
   <path d="M256 680Q292 674 300 702" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/></g>
-  <g fill="none" stroke="#cfeff0" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"><path d="M160 630c-18-28 18-44 0-72s16-44 0-70"/><path d="M200 630c-18-28 18-44 0-72s16-44 0-70"/><path d="M236 630c-14-24 14-38 0-60"/></g>
-  <g fill="#e6ffee" opacity=".85"><path d="M150 790q6-20 14 0z"/><path d="M180 792q6-24 14 0z"/><path d="M210 790q6-18 14 0z"/></g>`);
+  <g fill="none" stroke="#7fd6da" stroke-opacity=".13" stroke-width="5" stroke-linecap="round"><path d="M160 630c-18-28 18-44 0-72s16-44 0-70"/><path d="M200 630c-18-28 18-44 0-72s16-44 0-70"/><path d="M236 630c-14-24 14-38 0-60"/></g>
+  <g fill="#4fb9b4" opacity=".18"><path d="M150 790q6-20 14 0z"/><path d="M180 792q6-24 14 0z"/><path d="M210 790q6-18 14 0z"/></g>`);
 art.ende = sc2(`
   <path d="M-10 560L40 470 80 510 140 400 200 480 250 420 310 490 350 450 385 500V812H-10Z" fill="#0e3a4e" opacity=".8"/>
   <rect y="480" width="375" height="90" fill="#2f7d90" opacity=".18"/>
@@ -100,8 +100,8 @@ art.ende = sc2(`
   <path d="M-10 812V604Q40 566 110 556Q150 548 190 566Q270 584 385 604V812Z" fill="${INK}" ${RIMF}/>
   <g fill="${INK}" ${RIMF}><path d="M104 520H166V556H104z"/><path d="M96 522L135 488 174 522z"/><path d="M152 500V484h9v22z"/></g>
   <path d="M128 534h12v22h-12z" fill="#06182a"/>
-  <g fill="#9dfbe4" opacity=".95"><rect x="112" y="530" width="10" height="10"/><rect x="148" y="530" width="10" height="10"/></g>
-  <g fill="none" stroke="#cfeff0" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"><path d="M157 480c-8-12 8-18 0-30s8-18 0-28"/></g>
+  <g fill="#4fb9b4" opacity=".18"><rect x="112" y="530" width="10" height="10"/><rect x="148" y="530" width="10" height="10"/></g>
+  <g fill="none" stroke="#7fd6da" stroke-opacity=".13" stroke-width="4" stroke-linecap="round"><path d="M157 480c-8-12 8-18 0-30s8-18 0-28"/></g>
   <path d="M130 556C120 590 176 606 152 650S126 740 136 812L200 812C186 740 220 700 192 650S178 600 146 556Z" fill="url(#path)"/>`);
 
 export const scenes = art;
