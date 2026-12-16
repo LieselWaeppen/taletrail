@@ -41,6 +41,7 @@ let session = restored;
 let flow = new AbortController(); // gehört zur gerade laufenden Reise; Abbruch bei neuer Reise
 let shownSpur = 0;
 
+const forcedBg = new URLSearchParams(location.search).get('bg'); // ?bg=name: Hintergrund-Vorschau im echten Spiel, auch im Prolog
 const canDiscard = () => !session.prologDone || session.game.over;
 const setPhase = (phase) => { document.body.dataset.phase = phase; }; // CSS blendet Status und Laufband im Prolog aus
 
@@ -49,7 +50,7 @@ const persist = () => saveAll({ session, seen, earned });
 function updateChrome() {
   const { game } = session;
   ui.status.set(vm.statusChips(content, game));
-  ui.backdrop.set(vm.backdropFor(game, session.prologDone));
+  ui.backdrop.set(forcedBg ?? vm.backdropFor(game, session.prologDone));
   if (game.spur > shownSpur) ui.status.flash('spuren');
   shownSpur = game.spur;
   if (game.ticker) ui.ticker.show(vm.tickerRun(game.ticker)); else ui.ticker.hide();
@@ -103,7 +104,7 @@ async function run() {
   const fromProlog = !session.prologDone;
   if (fromProlog) {
     setPhase('prolog');
-    ui.backdrop.set('prolog');
+    ui.backdrop.set(forcedBg ?? 'prolog');
     const done = await runProlog({
       pages: vm.introPages(content, session.game),
       conversation: ui.conversation,

@@ -104,5 +104,31 @@ art.ende = sc2(`
   <g fill="none" stroke="#7fd6da" stroke-opacity=".13" stroke-width="4" stroke-linecap="round"><path d="M157 480c-8-12 8-18 0-30s8-18 0-28"/></g>
   <path d="M130 556C120 590 176 606 152 650S126 740 136 812L200 812C186 740 220 700 192 650S178 600 146 556Z" fill="url(#path)"/>`);
 
+// Wunderland (Entwurf, noch kein Kapitel): zwei große Spielkarten als Pfeiler am Rand (der Text liegt in der Mitte, wie bei den Ästen
+// im Nachtwald), tiefer Schachbrett-Boden, Krone als dünne Linie. Körper in Tinte mit Randlicht, Rahmen und Zeichen nur als dünne
+// Linien. Kein Rot, Braun, Grün. Wahl der Nutzerin 2026-12-16: Bild 3 (Pfeiler, Mond bleibt). Der Mond kommt aus dem CSS.
+const SYM = { dia: 'M0 -14l10 14-10 14-10-14z', spade: 'M0 -14c-14 12-14 20-6 20 3 0 5-2 6-4 1 2 3 4 6 4 8 0 8-8-6-20zM0 6v8' };
+const pillar = (x, y, w, h, rot, sym) => `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})"><g ${RIMF}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${INK}"/></g>
+  <g fill="none" stroke="#4fb9b4" stroke-width="1.6" opacity=".5"><rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}" rx="6"/><g transform="translate(${x + w / 2} ${y + h / 2}) scale(2.2)"><path d="${SYM[sym]}" vector-effect="non-scaling-stroke"/></g></g></g>`;
+const checker = (y0, rows, h, grow) => {
+  const w = 375 / 8;
+  let d = '';
+  for (let r = 0; r < rows; r++) {
+    const k0 = 1 + r * grow, k1 = 1 + (r + 1) * grow, ya = y0 + r * h, yb = ya + h;
+    for (let c = 0; c < 12; c++) {
+      if ((c + r) % 2) continue;
+      const x = (i, k) => (187.5 + (i * w - 187.5 - 2 * w) * k).toFixed(1);
+      d += `M${x(c, k0)} ${ya}L${x(c + 1, k0)} ${ya}L${x(c + 1, k1)} ${yb}L${x(c, k1)} ${yb}Z`;
+    }
+  }
+  return `<path d="${d}" fill="#0f3a4c" opacity=".95"/><path d="M0 ${y0}H375" stroke="#3f8f9a" stroke-opacity=".7" stroke-width="1.2"/>`;
+};
+art.wunderland = sc2(`
+  <rect y="330" width="375" height="330" fill="url(#hz)"/>
+  ${checker(610, 6, 36, 0.24)}
+  ${pillar(-44, 250, 112, 236, -5, 'dia')}${pillar(307, 300, 112, 236, 6, 'spade')}
+  <g fill="none" stroke="#7fd6da" stroke-width="2" opacity=".6"><path d="M157 396l8-22 12 14 10-20 10 20 12-14 8 22z"/></g>`);
+
+
 export const scenes = art;
 export default scenes;
